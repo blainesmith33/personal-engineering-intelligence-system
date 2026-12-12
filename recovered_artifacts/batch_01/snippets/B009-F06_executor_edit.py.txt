@@ -1,0 +1,6 @@
+summary = {
+    "steps_total": len(step_results),
+    "steps_succeeded": sum(1 for s in step_results if s["status"] == "SUCCEEDED"),
+    "steps_failed": sum(1 for s in step_results if s["status"] == "FAILED"),
+    "steps_skipped": sum(1 for s in step_results if s["status"] == "SKIPPED"),
+}

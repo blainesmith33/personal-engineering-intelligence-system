@@ -1,0 +1,3 @@
+cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+PYTHONPATH=src python -m peis.execution.cli --help

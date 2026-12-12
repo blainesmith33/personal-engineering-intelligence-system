@@ -1,0 +1,1 @@
+ls /home/deck/mnt/xps_peis/src/peis/core

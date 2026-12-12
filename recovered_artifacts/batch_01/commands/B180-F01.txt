@@ -1,0 +1,5 @@
+cd /home/kimberly/peis && \
+source .venv/bin/activate && \
+which python && \
+python -V && \
+cat .venv/pyvenv.cfg

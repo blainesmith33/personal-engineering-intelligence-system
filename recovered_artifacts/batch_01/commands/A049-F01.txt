@@ -1,0 +1,7 @@
+mkdir -p /home/deck/mnt/xps_peis/src/peis/tests && \
+touch /home/deck/mnt/xps_peis/src/peis/tests/test_ids.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_builders.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_plan_record.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_evaluation_record.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_decision_record.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_runtime_orchestrator.py

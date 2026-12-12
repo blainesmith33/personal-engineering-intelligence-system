@@ -1,0 +1,30 @@
+step_results = []
+
+for idx, step in enumerate(plan.steps):
+    try:
+        output = capability_registry.execute(step.action_type, step.input_payload)
+
+        step_results.append({
+            "step_index": idx,
+            "step_id": step.step_id,
+            "action_type": step.action_type,
+            "status": "SUCCEEDED",
+            "input_payload": step.input_payload,
+            "output_payload": output,
+            "error": None,
+        })
+
+    except Exception as e:
+        step_results.append({
+            "step_index": idx,
+            "step_id": step.step_id,
+            "action_type": step.action_type,
+            "status": "FAILED",
+            "input_payload": step.input_payload,
+            "output_payload": None,
+            "error": {
+                "error_type": type(e).__name__,
+                "message": str(e),
+            },
+        })
+        break

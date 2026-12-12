@@ -1,0 +1,5 @@
+mount | grep xps_peis || true && \
+echo && \
+ls -ld /home/deck/mnt/xps_peis 2>/dev/null || true && \
+echo && \
+ls /home/deck/mnt/xps_peis 2>&1 | head

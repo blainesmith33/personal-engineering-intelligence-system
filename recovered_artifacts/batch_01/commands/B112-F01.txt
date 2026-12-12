@@ -1,0 +1,3 @@
+cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m peis.execution.cli --plan tmp_plan.json --out tmp_out

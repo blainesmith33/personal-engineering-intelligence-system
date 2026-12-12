@@ -1,0 +1,1 @@
+echo 'export PYTHONPATH=src' >> /home/deck/mnt/xps_peis/.venv/bin/activate

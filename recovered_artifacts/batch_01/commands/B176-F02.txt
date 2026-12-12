@@ -1,0 +1,3 @@
+readlink -f .venv/bin/python && \
+ls -l .venv/bin/python3 2>/dev/null || true && \
+cat .venv/pyvenv.cfg

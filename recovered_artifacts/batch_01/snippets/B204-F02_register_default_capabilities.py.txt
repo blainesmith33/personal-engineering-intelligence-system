@@ -1,0 +1,31 @@
+def _register_default_capabilities(registry: CapabilityRegistry) -> None:
+    import subprocess
+
+    def noop_handler(payload):
+        return {"status": "ok"}
+
+    def run_pytest_handler(payload):
+        result = subprocess.run(
+            ["python", "-m", "pytest", "-q"],
+            capture_output=True,
+            text=True,
+        )
+        return {
+            "status": "ok" if result.returncode == 0 else "failed",
+            "stdout": result.stdout,
+            "stderr": result.stderr,
+        }
+
+    registry.register(
+        Capability(
+            action_type="noop",
+            handler=noop_handler,
+        )
+    )
+
+    registry.register(
+        Capability(
+            action_type="run_pytest",
+            handler=run_pytest_handler,
+        )
+    )

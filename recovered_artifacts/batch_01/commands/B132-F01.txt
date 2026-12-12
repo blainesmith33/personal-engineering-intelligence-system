@@ -1,0 +1,3 @@
+cd /home/deck/mnt/xps_peis && \
+rm -f tmp_plan.json && \
+rm -rf tmp_out

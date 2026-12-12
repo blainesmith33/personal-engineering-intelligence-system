@@ -1,0 +1,4 @@
+cd /home/deck/mnt/xps_peis && \
+python3 -m venv .venv && \
+source .venv/bin/activate && \
+python -m pip install -U pip pytest

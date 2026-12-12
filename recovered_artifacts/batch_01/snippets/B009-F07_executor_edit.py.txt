@@ -1,0 +1,12 @@
+result = build_execution_result_record(
+    authority=plan.authority,
+    evidence=plan.evidence,
+    determinism=plan.determinism,
+    plan_record_id=plan.plan_record_id,
+    decision_record_id=plan.decision_record_id,
+    subject_id=plan.subject_id,
+    execution_status=execution_status,
+    step_results=step_results,
+    summary=summary,
+    emitted_by="executor_v1",
+)

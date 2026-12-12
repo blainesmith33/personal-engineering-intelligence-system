@@ -1,0 +1,3 @@
+mkdir -p /home/deck/mnt/xps_peis/src/peis/core
+touch /home/deck/mnt/xps_peis/src/peis/__init__.py
+touch /home/deck/mnt/xps_peis/src/peis/core/__init__.py

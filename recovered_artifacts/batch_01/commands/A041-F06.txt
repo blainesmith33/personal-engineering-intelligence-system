@@ -1,0 +1,1 @@
+cd /home/deck/mnt/xps_peis && pytest -q

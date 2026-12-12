@@ -1,0 +1,4 @@
+mkdir -p src/peis/storage && \
+touch src/peis/storage/__init__.py \
+      src/peis/storage/store.py \
+      src/peis/storage/load.py

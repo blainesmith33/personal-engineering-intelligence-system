@@ -1,0 +1,1 @@
+cat /home/kimberly/peis/examples/next_action_out/execution_result_record/*.json | jq .

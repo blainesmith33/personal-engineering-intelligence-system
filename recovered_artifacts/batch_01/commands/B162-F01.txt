@@ -1,0 +1,4 @@
+cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q && \
+python -m peis.execution.cli --help

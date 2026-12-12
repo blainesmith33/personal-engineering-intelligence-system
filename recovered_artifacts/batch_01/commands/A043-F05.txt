@@ -1,0 +1,2 @@
+cd /home/deck/mnt/xps_peis
+python3 -m pytest -q

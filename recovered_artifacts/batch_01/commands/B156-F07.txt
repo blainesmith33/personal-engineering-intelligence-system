@@ -1,0 +1,1 @@
+   peis-run --plan <file> --out runs/

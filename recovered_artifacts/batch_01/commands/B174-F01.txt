@@ -1,0 +1,2 @@
+readlink -f .venv/bin/python && \
+cat .venv/pyvenv.cfg

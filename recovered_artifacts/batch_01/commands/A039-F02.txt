@@ -1,0 +1,13 @@
+mkdir -p /home/deck/mnt/xps_peis/src/peis/tests && \
+touch /home/deck/mnt/xps_peis/src/peis/tests/__init__.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_core_authority.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_core_stop_states.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_core_evidence.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_core_determinism.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_core_enforcement.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_decision_record.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_evaluation_record.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_plan_record.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_builders.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_runtime_orchestrator.py \
+      /home/deck/mnt/xps_peis/src/peis/tests/test_runtime_pipeline.py

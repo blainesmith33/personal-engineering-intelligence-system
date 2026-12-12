@@ -1,0 +1,13 @@
+{
+    "step_index": int,
+    "step_id": str,
+    "action_type": str,
+    "status": "SUCCEEDED" | "FAILED" | "SKIPPED",
+    "input_payload": Mapping,
+    "output_payload": Mapping | None,
+    "error": None | {
+        "error_type": str,
+        "message": str,
+        "details": optional Mapping
+    }
+}

@@ -1,0 +1,3 @@
+touch /home/deck/mnt/xps_peis/src/peis/decision_record.py \
+      /home/deck/mnt/xps_peis/src/peis/evaluation_record.py \
+      /home/deck/mnt/xps_peis/src/peis/plan_record.py

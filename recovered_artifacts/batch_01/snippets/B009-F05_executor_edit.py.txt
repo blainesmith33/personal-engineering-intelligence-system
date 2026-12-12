@@ -1,0 +1,8 @@
+if not step_results:
+    execution_status = "SKIPPED"
+elif all(s["status"] == "SUCCEEDED" for s in step_results):
+    execution_status = "SUCCEEDED"
+elif step_results[0]["status"] == "FAILED":
+    execution_status = "FAILED"
+else:
+    execution_status = "PARTIAL"

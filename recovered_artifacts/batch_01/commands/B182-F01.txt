@@ -1,0 +1,3 @@
+python -m pip install pytest && \
+python -m pytest -q && \
+python -m peis.execution.cli --help

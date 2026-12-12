@@ -1,0 +1,5 @@
+/home/deck/mnt/
+├── peis/
+├── cics_v2/
+├── engineering_rag/
+├── datasets/

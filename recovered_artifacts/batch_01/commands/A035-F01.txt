@@ -1,0 +1,4 @@
+mkdir -p /home/deck/mnt/xps_peis/src/peis/runtime && \
+touch /home/deck/mnt/xps_peis/src/peis/runtime/__init__.py && \
+touch /home/deck/mnt/xps_peis/src/peis/runtime/orchestrator.py && \
+touch /home/deck/mnt/xps_peis/src/peis/runtime/pipeline.py

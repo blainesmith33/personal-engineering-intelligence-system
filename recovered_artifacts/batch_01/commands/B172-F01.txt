@@ -1,0 +1,3 @@
+which python && \
+python -V && \
+ls -l .venv/bin/python .venv/bin/pip 2>/dev/null || true

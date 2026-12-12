@@ -1,0 +1,1 @@
+cat examples/out/execution_result_record/*.json | jq .

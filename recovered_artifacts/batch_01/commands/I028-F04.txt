@@ -1,0 +1,30 @@
+peis/
+├── src/
+│   └── peis/
+│       ├── core/
+│       ├── identity/
+│       ├── evidence/
+│       ├── validation/
+│       ├── determinism/
+│       ├── retrieval/
+│       ├── pipeline/
+│       ├── decision/
+│       ├── hardware/
+│       ├── writer/
+│       └── agents/
+│
+├── schemas/
+│
+├── artifacts/
+│   ├── evidence/
+│   ├── validation/
+│   ├── promotion/
+│   └── decisions/
+│
+├── logs/
+│
+├── config/
+│
+├── tests/
+│
+└── run/

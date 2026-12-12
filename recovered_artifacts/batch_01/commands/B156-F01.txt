@@ -1,0 +1,1 @@
+peis-run --plan <plan.json> --out <dir>

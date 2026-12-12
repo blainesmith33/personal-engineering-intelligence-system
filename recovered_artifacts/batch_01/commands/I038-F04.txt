@@ -1,0 +1,7 @@
+touch /home/deck/mnt/xps_peis/src/peis/core/authority.py
+touch /home/deck/mnt/xps_peis/src/peis/core/query_analysis.py
+touch /home/deck/mnt/xps_peis/src/peis/core/evidence.py
+touch /home/deck/mnt/xps_peis/src/peis/core/relationships.py
+touch /home/deck/mnt/xps_peis/src/peis/core/validation.py
+touch /home/deck/mnt/xps_peis/src/peis/core/determinism.py
+touch /home/deck/mnt/xps_peis/src/peis/core/types.py
