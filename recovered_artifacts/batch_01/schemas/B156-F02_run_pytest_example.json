@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {
+      "step_id": "run_tests",
+      "action_type": "run_pytest",
+      "description": "run full test suite"
+    }
+  ]
+}

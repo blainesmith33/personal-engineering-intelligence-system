@@ -1,0 +1,3 @@
+I want to run the PEIS test suite.
+
+Output a structured plan for that.

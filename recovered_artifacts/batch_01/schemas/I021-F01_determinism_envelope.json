@@ -1,0 +1,30 @@
+{
+  "determinism_envelope": {
+    "input_fingerprint": {
+      "content_hash": "hash of authoritative input data",
+      "source_object_ids": [],
+      "source_object_versions": []
+    },
+
+    "environment": {
+      "schema_version": "string",
+      "policy_snapshot_id": "pol_<id>",
+      "evidence_binding": {
+        "primary_snapshot_id": "ev_<id>",
+        "supplemental_snapshot_ids": []
+      }
+    },
+
+    "processing": {
+      "extractor_binary_hash": "string",
+      "extractor_config_hash": "string",
+      "processing_pipeline_version": "string"
+    },
+
+    "model_context": {
+      "model_hash": "string",
+      "embedding_model_version": "string",
+      "advisory_retrieval_set_id": "string"
+    }
+  }
+}

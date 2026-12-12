@@ -1,0 +1,20 @@
+{
+  "halt_id": "halt_<deterministic_id>",
+  "halt_type": "HALT_CONFLICT | HALT_STRUCTURAL",
+  "trigger_reason": "string",
+  "affected_objects": [],
+  "conflict_refs": [],
+  "evidence_binding": {
+    "primary_snapshot_id": "ev_<id>",
+    "supplemental_snapshot_ids": []
+  },
+  "policy_snapshot_id": "pol_<id>",
+  "system_state": "HALTED",
+  "allowed_operations": [
+    "READ_ONLY_RETRIEVAL",
+    "WRITER_NON_AUTH",
+    "DIAGNOSTIC_INSPECTION"
+  ],
+  "requires_human_resolution": true,
+  "occurred_at_utc": "timestamp"
+}

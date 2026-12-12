@@ -1,0 +1,23 @@
+Refine again.
+
+PEIS does not use arbitrary shell_command actions.
+Use a governed capability instead.
+
+Task:
+Output a minimal JSON plan to run the PEIS Python test suite.
+
+Requirements:
+- output only JSON
+- objective
+- steps
+- each step must contain:
+  - step_id
+  - action_type
+  - description
+
+Use exactly this action_type:
+"run_pytest"
+
+Do not include shell commands.
+Do not include installation.
+Do not include explanation.

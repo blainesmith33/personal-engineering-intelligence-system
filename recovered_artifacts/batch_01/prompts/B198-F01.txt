@@ -1,0 +1,25 @@
+PEIS in this environment means Personal Engineering Intelligence System.
+
+It is a deterministic, auditable execution environment for governed plan execution.
+
+Do not expand the acronym differently.
+Do not infer unrelated domains.
+Do not answer from world knowledge when the project context is provided.
+
+Task:
+Output a minimal structured plan to run the PEIS Python test suite from the project root.
+
+Requirements:
+- no explanation
+- no prose
+- output only JSON
+- include:
+  - objective
+  - steps
+- each step must contain:
+  - step_id
+  - action_type
+  - description
+  - command
+
+Use action_type = "shell_command"

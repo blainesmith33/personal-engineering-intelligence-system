@@ -1,0 +1,239 @@
+🔒 LOCK 9 — Evidence Binding Structure
+1. Core principle
+
+A decision or artifact must never bind to “some evidence generally.”
+
+It must bind to:
+
+one canonical primary evidence snapshot
+zero or more ordered supplemental evidence snapshots
+
+This preserves:
+
+determinism
+comparability
+traceability
+stable hashing
+2. Canonical binding shape (LOCKED)
+
+Any decision-bearing or validation-bearing artifact that references evidence must use this exact structure:
+
+{
+  "evidence_binding": {
+    "primary_snapshot_id": "ev_<id>",
+    "supplemental_snapshot_ids": [
+      "ev_<id_1>",
+      "ev_<id_2>"
+    ]
+  }
+}
+
+This applies to:
+
+VALIDATED artifacts
+promotion artifacts
+EEO decision artifacts
+hardware/platform recommendation artifacts
+any future decision artifact that claims evidence grounding
+3. Required semantics
+primary_snapshot_id
+
+Required.
+
+This is the single canonical evidence context for the artifact.
+
+It answers:
+
+“What is the main observed reality this decision is about?”
+
+Examples:
+
+the run that failed
+the benchmark being evaluated
+the execution attempt under analysis
+
+Every evidence-bound artifact must have exactly one primary snapshot.
+
+supplemental_snapshot_ids[]
+
+Optional.
+
+These provide additional evidence context, but they are secondary.
+
+Examples:
+
+prior comparable run
+thermal diagnostic snapshot
+earlier failure snapshot
+follow-up benchmark snapshot
+
+They must:
+
+be explicitly listed
+be ordered
+never replace the primary
+4. Ordering rule
+
+supplemental_snapshot_ids[] is ordered and deterministic.
+
+The order must be stable under identical inputs.
+
+Default ordering rule:
+
+chronological ascending by evidence timestamp
+tie-break by deterministic evidence snapshot ID
+
+No arbitrary order.
+
+This matters because:
+
+ordering affects hashing
+ordering affects artifact identity
+ordering affects reproducibility
+5. Hash inclusion rule
+
+The evidence binding must be part of artifact identity.
+
+At minimum, artifact hashing must include:
+
+primary_snapshot_id
+ordered supplemental_snapshot_ids[]
+
+No normalization that destroys order.
+
+This means:
+
+primary=A, supplemental=[B,C]
+
+is NOT identical to:
+
+primary=A, supplemental=[C,B]
+
+unless sorting rules normalize them first.
+
+Because we are locking deterministic ordering, the producer must normalize first, then hash.
+
+6. Canonicalization rule before hashing
+
+Before any evidence-bound artifact ID is generated:
+
+primary must be present
+supplemental list must be normalized to canonical order
+duplicate supplemental IDs must be removed
+primary may not appear in supplemental list
+
+If primary is duplicated in supplemental:
+→ hard fail
+
+If supplemental duplicates exist:
+→ deduplicate before hash
+
+7. Minimal binding requirements by artifact type
+VALIDATED artifact
+
+Must bind to:
+
+one primary snapshot
+optional supplemental snapshots
+
+This replaces the earlier split fields conceptually but is equivalent in meaning.
+
+Preferred shape inside VALIDATED:
+
+{
+  "evidence_binding": {
+    "primary_snapshot_id": "ev_<id>",
+    "supplemental_snapshot_ids": []
+  }
+}
+Promotion artifact
+
+Must reference:
+
+VALIDATED artifact
+and may also carry the same evidence binding for direct traceability
+EEO decision artifact
+
+Must bind to:
+
+primary = canonical run evidence
+supplemental = comparative or supporting run snapshots
+Hardware/platform recommendation artifact
+
+Must bind to:
+
+primary = canonical observed system/run snapshot
+supplemental = diagnostic or historical comparison snapshots
+8. Comparison doctrine
+
+When comparing runs or decisions, the system must distinguish:
+
+primary evidence
+
+the object of decision
+
+supplemental evidence
+
+the comparison/support context
+
+This prevents ambiguity like:
+
+“was the decision about the current run or the historical trend?”
+
+The answer must always be recoverable from the binding.
+
+9. Determinism rule
+
+Given identical:
+
+primary snapshot
+normalized supplemental snapshots
+policy snapshot
+source object
+schema version
+
+the resulting artifact must be identical.
+
+The evidence binding is therefore part of the determinism envelope.
+
+10. Hard fail conditions
+
+Evidence binding must hard-fail if:
+
+primary snapshot missing
+supplemental contains primary
+supplemental order not normalized before hashing
+evidence references are duplicated after normalization logic fails
+artifact claims evidence grounding but has no evidence binding
+
+No silent fallback to “best available evidence.”
+
+11. Why this structure is correct
+
+This resolves the ambiguity between:
+
+Option A
+
+decision → evidence_snapshot_id
+
+too weak for multi-snapshot comparison
+
+Option B
+
+decision → { primary, supplemental[] }
+
+correct, explicit, deterministic
+
+So the locked answer is:
+
+All evidence-bound decisions use primary + ordered supplemental binding.
+
+12. Global doctrine
+
+Every evidence-bound decision has one canonical evidentiary anchor.
+All additional evidence is supplemental, ordered, and explicit.
+No decision may float across undefined evidence context.
+
+Result
+
+LOCK 9 — Evidence Binding Structure is complete.

@@ -1,0 +1,9 @@
+Refine the plan.
+
+Rules:
+- Do not include noop unless the objective explicitly requires doing nothing.
+- Prefer the smallest executable plan that advances the objective.
+- Use only currently available capabilities:
+  - run_pytest
+
+Output only JSON.

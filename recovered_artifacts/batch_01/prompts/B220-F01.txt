@@ -1,0 +1,12 @@
+Refine the plan using only currently available PEIS capabilities.
+
+Currently available action_type values:
+- noop
+- run_pytest
+
+Requirements:
+- output only JSON
+- keep the same objective
+- include only executable steps
+- do not invent new action_type values
+- do not explain

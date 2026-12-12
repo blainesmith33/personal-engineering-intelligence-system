@@ -1,0 +1,299 @@
+🔒 LOCK 8 — VALIDATED Artifact Schema
+1. Core rule
+
+VALIDATED is a persisted transition artifact, not an authority class.
+
+It exists to prove:
+
+what was validated
+against what evidence
+by what rules
+with what result
+at what time
+under what version/policy context
+
+A thing is not promotable unless a VALIDATED artifact exists.
+
+2. Purpose
+
+The VALIDATED artifact is the canonical audit record for the transition:
+
+GA7 / GA6 → VALIDATED → eligible for promotion to GA0 / GA1 / GA2
+
+It does not itself become authoritative identity/policy/decision.
+It is the proof object that promotion may occur.
+
+3. Minimum required schema (LOCKED)
+{
+  "validated_artifact_id": "val_<deterministic_id>",
+  "source_object_id": "object being validated",
+  "source_authority_class": "GA6 | GA7",
+  "target_authority_class": "GA0 | GA1 | GA2",
+
+  "validation_checks": [
+    {
+      "check_name": "string",
+      "check_result": "PASS | FAIL | NOT_APPLICABLE",
+      "details": "string"
+    }
+  ],
+
+  "primary_evidence_snapshot_id": "ev_<id>",
+  "supplemental_evidence_snapshot_ids": [],
+
+  "policy_snapshot_id": "pol_<id>",
+
+  "validator_identity": {
+    "validator_type": "HUMAN | SYSTEM_RULE | HYBRID",
+    "validator_id": "string"
+  },
+
+  "conflict_check_result": "PASS | FAIL",
+  "conflict_refs": [],
+
+  "validated_at_utc": "timestamp",
+  "validation_schema_version": "string",
+
+  "source_object_version": "string",
+  "result_status": "VALID | INVALID | REQUIRES_REVIEW",
+
+  "notes": "string"
+}
+4. Required fields rationale
+validated_artifact_id
+
+Required.
+
+This is the stable reference for the validation event itself.
+
+source_object_id
+
+Required.
+
+Must point to the exact GA6 or GA7 object being evaluated.
+
+No validation may float without a concrete source object.
+
+source_authority_class
+
+Required.
+
+Must be:
+
+GA6
+or GA7
+
+Anything else is invalid for this artifact type.
+
+target_authority_class
+
+Required.
+
+Must be one of:
+
+GA0
+GA1
+GA2
+
+This prevents vague “validated for something” behavior.
+
+validation_checks[]
+
+Required.
+
+This is the heart of reproducibility.
+
+Each check must record:
+
+name
+result
+optional detail
+
+No implicit validation.
+
+Examples:
+
+schema_compliance
+duplicate_check
+alias_conflict_check
+evidence_presence_check
+authority_target_check
+policy_compliance_check
+primary_evidence_snapshot_id
+
+Required.
+
+Validation must anchor to a canonical evidence context.
+
+supplemental_evidence_snapshot_ids[]
+
+Optional but structured.
+
+May be empty.
+
+If present:
+
+must be ordered
+must be explicitly supplementary
+must never replace the primary
+
+This aligns with the hybrid evidence model you already chose.
+
+policy_snapshot_id
+
+Required.
+
+Validation without policy context is invalid, because promotion eligibility depends on policy.
+
+validator_identity
+
+Required.
+
+Must record what actually performed validation.
+
+Allowed forms:
+
+HUMAN
+SYSTEM_RULE
+HYBRID
+
+This prevents anonymous promotion.
+
+conflict_check_result
+
+Required.
+
+Must explicitly say whether authoritative conflicts were checked and whether conflict exists.
+
+No silent omission.
+
+conflict_refs[]
+
+Required if conflict exists, optional otherwise.
+
+This points to:
+
+conflicting entities
+policies
+decisions
+relationships
+validated_at_utc
+
+Required.
+
+Auditability.
+
+validation_schema_version
+
+Required.
+
+The validation artifact itself is schema-versioned.
+
+source_object_version
+
+Required.
+
+Validation applies to a specific version of the source object, not just its identity.
+
+result_status
+
+Required.
+
+Allowed:
+
+VALID
+INVALID
+REQUIRES_REVIEW
+
+There is no silent success.
+
+5. What is NOT required in the minimal schema
+
+Not required for v1:
+
+full embedded reasoning transcript
+raw evidence payload duplication
+downstream promoted object ID
+approval metadata beyond validator identity
+
+Those may exist in later artifacts, but they are not minimum schema fields for VALIDATED itself.
+
+6. Validation result semantics
+VALID
+
+All required checks passed.
+Object is eligible for promotion.
+
+INVALID
+
+One or more required checks failed.
+Promotion prohibited.
+
+REQUIRES_REVIEW
+
+Automated/system validation could not conclude safely.
+Promotion blocked pending human review.
+
+7. Determinism rule
+
+Given identical:
+
+source object version
+evidence snapshot binding
+policy snapshot
+validation rules/schema version
+
+the VALIDATED artifact content must be identical except for timestamp only if timestamp is excluded from hash identity.
+
+Better rule for rigor:
+
+validated_artifact_id must be derived from stable content, not wall-clock time.
+
+So:
+
+timestamp is recorded
+but ID is content-derived
+8. ID generation rule
+
+validated_artifact_id must be deterministically derived from at minimum:
+
+source_object_id
+source_object_version
+target_authority_class
+primary_evidence_snapshot_id
+supplemental_evidence_snapshot_ids
+policy_snapshot_id
+validation_schema_version
+normalized validation_checks results
+
+No randomness.
+
+9. Promotion dependency rule
+
+A promotion artifact may not exist unless it references a VALIDATED artifact with:
+
+result_status = VALID
+matching source object version
+matching target authority class
+
+This is now mandatory.
+
+10. Hard fail conditions
+
+Validation must hard-fail if:
+
+source object is not GA6/GA7
+target class is not GA0/GA1/GA2
+primary evidence is missing
+policy snapshot is missing
+validation checks are absent
+conflict check not performed
+validator identity absent
+11. Global doctrine
+
+Validation is not a feeling.
+Validation is a recorded, reproducible, policy-bound artifact.
+
+Result
+
+VALIDATED artifact schema is now locked.

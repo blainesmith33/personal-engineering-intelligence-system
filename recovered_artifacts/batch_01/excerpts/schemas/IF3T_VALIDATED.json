@@ -1,0 +1,35 @@
+{
+  "validated_artifact_id": "val_<deterministic_id>",
+  "source_object_id": "object being validated",
+  "source_authority_class": "GA6 | GA7",
+  "target_authority_class": "GA0 | GA1 | GA2",
+
+  "validation_checks": [
+    {
+      "check_name": "string",
+      "check_result": "PASS | FAIL | NOT_APPLICABLE",
+      "details": "string"
+    }
+  ],
+
+  "primary_evidence_snapshot_id": "ev_<id>",
+  "supplemental_evidence_snapshot_ids": [],
+
+  "policy_snapshot_id": "pol_<id>",
+
+  "validator_identity": {
+    "validator_type": "HUMAN | SYSTEM_RULE | HYBRID",
+    "validator_id": "string"
+  },
+
+  "conflict_check_result": "PASS | FAIL",
+  "conflict_refs": [],
+
+  "validated_at_utc": "timestamp",
+  "validation_schema_version": "string",
+
+  "source_object_version": "string",
+  "result_status": "VALID | INVALID | REQUIRES_REVIEW",
+
+  "notes": "string"
+}

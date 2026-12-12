@@ -1,0 +1,11 @@
+{
+  "query_analysis_id": "...",
+  "primary_intent": "...",
+  "required_authority_class": "...",
+  "target_subsystems": [],
+  "target_retrieval_surfaces": [],
+  "routing_confidence": 0.0,
+  "ambiguity_flag": false,
+  "fallback_strategy": "...",
+  "escalation_required": false
+}

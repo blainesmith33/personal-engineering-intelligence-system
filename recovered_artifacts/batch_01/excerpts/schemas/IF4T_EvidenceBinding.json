@@ -1,0 +1,9 @@
+{
+  "evidence_binding": {
+    "primary_snapshot_id": "ev_<id>",
+    "supplemental_snapshot_ids": [
+      "ev_<id_1>",
+      "ev_<id_2>"
+    ]
+  }
+}

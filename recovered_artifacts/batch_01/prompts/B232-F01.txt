@@ -1,0 +1,31 @@
+PEIS IMPLEMENTATION STATUS: COMPLETE
+
+I have built a deterministic, governed execution system with:
+- PlanRecord → Executor → CapabilityRegistry → ExecutionResultRecord → Storage
+- CLI entrypoint working
+- End-to-end execution verified
+- 149/149 tests passing
+
+I also have:
+- Open WebUI running locally
+- local model (qwen2.5:3b)
+- ChatGPT as reasoning layer
+
+PROBLEM:
+My local model requires manual correction to produce valid PEIS plans.
+This is inefficient and not scalable.
+
+OBJECTIVE:
+Design a persistent environment where:
+- local model is pre-grounded in PEIS (no hallucinated domains)
+- capability inventory is known automatically
+- outputs are constrained to PEIS-valid plans
+- ChatGPT refines but does not babysit every step
+- minimal manual correction is required
+
+CONSTRAINTS:
+- PEIS architecture is already correct — do not redesign it
+- focus only on environment + orchestration + prompt grounding
+- system must remain deterministic and governed
+
+Start by asking only the necessary questions to remove ambiguity.

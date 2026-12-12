@@ -1,0 +1,328 @@
+🔒 UNIVERSAL DESIGN DOCUMENT — v1.0 (LOCKED)
+SYSTEM: Self-Optimizing Knowledge + Execution Infrastructure
+STATUS: DESIGN COMPLETE — LOCKED
+AUTHORITY LEVEL: AUTHORITATIVE
+VERSION: v1.0
+1. SYSTEM OVERVIEW
+Mission
+
+To build a deterministic, governed system that:
+
+transforms raw corpus data into structured, retrievable knowledge
+preserves identity, authority, and continuity
+evaluates and improves itself through evidence
+optimizes execution at both software and platform levels
+operates under strict human authority and approval
+Core Principle
+
+Identity defines what exists.
+Authority defines what is allowed.
+Evidence defines what happened.
+Decision defines what changes.
+Nothing else is permitted to define reality.
+
+2. SYSTEM TOPOLOGY (LOCKED)
+RAW CORPUS
+   ↓
+PIPELINE 1 — Knowledge Processing
+   ↓
+REGISTRY / IDENTITY
+   ↓
+RETRIEVAL (RAG — SUPPORTING ONLY)
+   ↓
+-----------------------------------------
+| Writer | EEO | Hardware Opt | Agents |
+-----------------------------------------
+Core Layers
+Identity Layer
+Authority Layer
+Evidence Layer
+Decision Layer
+Execution Layer
+Modular Subsystems
+Pipeline 1 (Knowledge Processing)
+Registry / Identity
+RAG Retrieval
+Writer
+EEO (software optimization)
+Hardware / Platform Optimization
+Multi-Agent Coordination
+3. GLOBAL AUTHORITY MODEL (LOCK 1)
+Authority Classes (Closed Set)
+Class	Meaning
+GA0	Authoritative Identity
+GA1	Authoritative Policy
+GA2	Authoritative Internal Decision
+GA3	Authoritative External Reference
+GA4	Observed Evidence
+GA5	Supporting Evidence
+GA6	Inferred / Heuristic
+GA7	Generated Artifact
+Precedence Order
+GA0 > GA1 > GA2 > GA3 > GA4 > GA5 > GA6 > GA7
+Core Doctrine
+Retrieval NEVER defines identity
+Generated NEVER equals authoritative
+Inference NEVER bypasses validation
+Evidence NEVER equals policy
+4. QUERY ANALYSIS + ROUTING (LOCK 2)
+QueryAnalysisObject
+{
+  "query_analysis_id": "...",
+  "primary_intent": "...",
+  "required_authority_class": "...",
+  "target_subsystems": [],
+  "target_retrieval_surfaces": [],
+  "routing_confidence": 0.0,
+  "ambiguity_flag": false,
+  "fallback_strategy": "...",
+  "escalation_required": false
+}
+Intent Types (Closed)
+IDENTITY
+POLICY
+CONTINUITY
+TECHNICAL
+DIAGNOSTIC
+OPTIMIZATION
+RETRIEVAL
+RECOMMENDATION
+EXPLORATORY
+AMBIGUOUS
+Rule
+
+Intent determines authority.
+Authority determines allowed sources.
+
+Ambiguity Rule
+
+If confidence < 0.6 → MUST escalate or restrict
+
+No silent guessing.
+
+5. PROMOTION DOCTRINE (LOCK 3)
+State Transition
+GA7 → GA6 → VALIDATED → GA0 / GA1 / GA2
+Core Rule
+
+Nothing is authoritative by default. Everything must be promoted.
+
+Validation Requirements
+identity conflict check
+authority correctness
+evidence reference
+schema compliance
+Hard Prohibitions
+generated → identity
+retrieval → policy
+inference → canonical entity
+6. HARDWARE / PLATFORM BOUNDARY (LOCK 4)
+Action Classes
+A0 OBSERVE
+A1 ANALYZE
+A2 RECOMMEND
+A3 GENERATE_PROCEDURE
+A4 EXECUTE_SOFTWARE_CHANGE
+A5 EXECUTE_SYSTEM_CHANGE
+A6 EXECUTE_HARDWARE_PROCEDURE
+Approval Tiers
+T0 AUTO
+T1 SAFE_CONFIRM
+T2 EXPLICIT_APPROVAL
+T3 CRITICAL_AUTHORIZATION
+Core Rule
+
+Hardware state may never be mutated without explicit approval.
+
+Default Behavior
+Observe → Analyze → Recommend → Generate Procedure
+7. EVIDENCE DOCTRINE (LOCK 5)
+Evidence Object
+{
+  "evidence_snapshot_id": "...",
+  "timestamp": "...",
+  "entity_refs": {},
+  "metrics": {},
+  "events": [],
+  "environment": {},
+  "collection_mode": "POST_RUN | SAMPLE | DIAGNOSTIC",
+  "confidence": 0.0
+}
+Observation Tiers
+Tier 1 — Required
+run summary
+outcome
+duration
+config
+Tier 2 — Optional
+lightweight sampling
+Tier 3 — Diagnostic
+triggered deep inspection
+Core Rule
+
+If it wasn’t captured, it didn’t happen.
+
+8. RELATIONSHIP MODEL (LOCK 6)
+Relationship Object
+{
+  "relationship_id": "...",
+  "source_object_id": "...",
+  "target_object_id": "...",
+  "relationship_type": "...",
+  "authority_class": "...",
+  "confidence": 0.0
+}
+Relationship Types (Closed)
+DERIVES_FROM
+IMPLEMENTS
+DEPENDS_ON
+PRODUCES
+CONSUMES
+RELATES_TO
+CONFLICTS_WITH
+SUPPORTS
+EXPLAINS
+CAUSED_BY
+RESOLVES
+VERSION_OF
+Core Rule
+
+Links are structured claims. Claims require evidence.
+
+9. PIPELINE 1 — KNOWLEDGE PROCESSING
+Mission
+
+Convert raw corpus into policy-bound, retrieval-ready knowledge objects.
+
+Lifecycle
+SourceObject
+→ NormalizedObject
+→ SegmentObject
+→ EmbeddingObject
+→ IndexEntry
+Canonical Corpus Classes
+authoritative_reference
+practical_reference
+research_reference
+code_repository
+project_memory
+operational_evidence
+structured_dataset
+generated_artifact
+Classification Rules
+file-level classification (PPU)
+exactly one class per unit
+no silent fallback
+Invariants
+every object has provenance
+every object has class + authority
+no orphan chunks
+no silent mutation
+Retrieval Surfaces
+identity_surface
+policy_surface
+project_memory_surface
+authoritative_reference_surface
+code_surface
+operational_surface
+10. EEO — SOFTWARE OPTIMIZATION
+Purpose
+
+Optimize execution configuration between runs.
+
+Inputs
+evidence snapshots
+failure signals
+resource usage
+Outputs
+batch size
+precision
+checkpointing
+device placement
+Constraint
+
+No mid-run tuning. Between-run only.
+
+11. HARDWARE / PLATFORM OPTIMIZATION
+Purpose
+
+Diagnose and improve execution environment.
+
+Behavior
+evidence-driven
+recommendation-first
+approval-gated
+Outputs
+recommendations
+procedures
+scripts
+Constraint
+
+No direct hardware mutation without T3 authorization
+
+12. WRITER SUBSYSTEM
+Purpose
+extract ideas
+structure knowledge
+propose entities
+Output Authority
+GA6 (inferred)
+GA7 (generated)
+Constraint
+
+Writer never creates authoritative objects
+
+13. MULTI-AGENT SYSTEM
+Roles
+User → Authority
+Local AI → Memory/Retrieval
+ChatGPT → Reasoning
+Rule
+
+User override is absolute
+
+14. DETERMINISM & VERSIONING
+Rule
+
+Same inputs → same outputs
+
+Versioning
+any structural change → new version
+no silent updates
+15. FAILURE CONDITIONS
+
+System is broken if:
+
+identity inferred from retrieval
+policy bypassed
+hardware mutated without approval
+ambiguity ignored
+generated treated as authoritative
+16. EXIT CRITERIA (LOCK 7)
+
+Design is complete when:
+
+all locks defined
+no ambiguity remains
+all subsystems bounded
+all authority paths explicit
+17. IMPLEMENTATION CONTRACT
+Next Chat = IMPLEMENTATION CHAT (IMP)
+Rules
+full-file outputs only
+no design changes
+no assumptions
+deterministic
+Escalation Rule
+
+If ambiguity appears → STOP → return to design
+
+🔒 FINAL DOCTRINE
+
+Design defines reality.
+Implementation executes reality.
+Nothing may exist outside the design.
+
+✅ STATUS
+
+DESIGN v1.0 — LOCKED AND READY FOR HANDOFF

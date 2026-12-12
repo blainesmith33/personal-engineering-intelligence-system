@@ -1,0 +1,11 @@
+Refine the plan to match the actual environment:
+
+Constraints:
+- Project path: /home/kimberly/peis
+- Virtualenv already exists at .venv
+- Activation required: source .venv/bin/activate
+- Do NOT install dependencies
+- Use python -m pytest -q
+- Commands must be deterministic and minimal
+
+Output only JSON.

@@ -1,0 +1,12 @@
+{
+  "retrieval_failure_id": "rf_<deterministic_id>",
+  "query_analysis_id": "qa_<id>",
+  "operation_class": "string",
+  "requested_surfaces": [],
+  "allowed_surfaces": [],
+  "disallowed_surfaces": [],
+  "failure_reason": "DISALLOWED_SOURCE | DISALLOWED_SURFACE | INSUFFICIENT_AUTHORITY | UNAVAILABLE_REQUIRED_SURFACE",
+  "result_status": "HARD_FAIL",
+  "policy_snapshot_id": "pol_<id>",
+  "occurred_at_utc": "timestamp"
+}

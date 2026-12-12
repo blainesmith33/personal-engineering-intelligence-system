@@ -1,0 +1,10 @@
+{
+  "evidence_snapshot_id": "...",
+  "timestamp": "...",
+  "entity_refs": {},
+  "metrics": {},
+  "events": [],
+  "environment": {},
+  "collection_mode": "POST_RUN | SAMPLE | DIAGNOSTIC",
+  "confidence": 0.0
+}

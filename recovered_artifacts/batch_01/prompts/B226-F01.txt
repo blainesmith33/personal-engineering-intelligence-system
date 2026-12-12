@@ -1,0 +1,18 @@
+Current executable PEIS capabilities are:
+- noop
+- run_pytest
+
+You must not invent action_type values outside that set unless explicitly told new capabilities were added.
+
+A governed execution just succeeded again.
+
+Now output only JSON for the best next action using only the currently available capabilities.
+
+Requirements:
+- output only JSON
+- include objective
+- include steps
+- each step must contain:
+  - step_id
+  - action_type
+  - description

@@ -1,0 +1,16 @@
+
+If you want, next step I recommend (and this is important):
+
+👉 I generate your Implementation Chat Starter Prompt
+(pre-wired with all constraints so the next chat does not drift)
+
+Just say:
+
+“Generate IMP starter”
+
+Generate IMP starter
+
+.
+
+Understood. Here is your Implementation Chat Starter (IMP) — fully aligned to the locked design.
+
