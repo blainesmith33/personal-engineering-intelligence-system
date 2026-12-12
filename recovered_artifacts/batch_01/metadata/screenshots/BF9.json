@@ -1,0 +1,79 @@
+{
+  "id": "BF9",
+  "description": "3cbf9748-3093-4ca4-a445-ba900ef0c930.png — Model context and planning prompt, B194–B196",
+  "category": "screenshot",
+  "source": "BF9",
+  "version": null,
+  "historical_status": "referenced upload",
+  "repository_presence": "metadata only",
+  "recovery_status": "MISSING_SOURCE_NOT_LOCATED",
+  "verification": "reference verified, original bytes unavailable",
+  "form": "standalone attachment reference",
+  "destination": null,
+  "provenance": {
+    "conversation": "PEIS - IMP cont a",
+    "conversation_id": "69c9a38e-4114-83e8-87f4-5f888dce02a6",
+    "raw_archive": "extracted_chats/PEIS - IMP cont a_69c9a38e-4114-83e8-87f4-5f888dce02a6.raw.json",
+    "raw_archive_sha256": "fdef10e19720153b90f0a5debd220202b0f667bf5cd8bb4bbbae540a87e42d41",
+    "node": "92acc23d-238d-4bdc-9ad5-574f1638edb5",
+    "message": "92acc23d-238d-4bdc-9ad5-574f1638edb5",
+    "branch": "active",
+    "role": "user",
+    "timestamp": 1774832296.551,
+    "timestamp_utc": "2026-03-30T00:58:16.551000+00:00",
+    "source_location": "mapping/92acc23d-238d-4bdc-9ad5-574f1638edb5/message/metadata/attachments/0",
+    "evidence_type": "attachment reference",
+    "payload_sha256": null,
+    "markdown": null,
+    "markdown_start": null,
+    "raw_node_bytes": [
+      737256,
+      739793
+    ],
+    "raw_node_sha256": "1f6a3186f0e522a1466e276d3b5702882107a60cbc21ee442267eed875e1df8c"
+  },
+  "related": [
+    "B195",
+    "B194",
+    "B196"
+  ],
+  "notes": "Check original ChatGPT data export, source device and backups by attachment ID, filename and size. Only one raw export references this ID or filename. No image in reachable Git paths. Discussion describes context only. ",
+  "attachment": {
+    "id": "file_000000002bc871fd99f3d461879f4f6a",
+    "size": 107881,
+    "name": "3cbf9748-3093-4ca4-a445-ba900ef0c930.png",
+    "mime_type": "image/png",
+    "width": 992,
+    "height": 1072,
+    "source": "local",
+    "is_big_paste": false,
+    "pointers": [
+      "sediment://file_000000002bc871fd99f3d461879f4f6a"
+    ]
+  },
+  "archive_lead": "Possible separate media archive or original device. Unconfirmed.",
+  "reference_exports": [
+    "PEIS - IMP cont a_69c9a38e-4114-83e8-87f4-5f888dce02a6.raw.json"
+  ],
+  "context": [
+    {
+      "id": "B195",
+      "message": "92acc23d-238d-4bdc-9ad5-574f1638edb5",
+      "location": "mapping/92acc23d-238d-4bdc-9ad5-574f1638edb5/message/metadata/attachments/0",
+      "excerpt": ""
+    },
+    {
+      "id": "B194",
+      "message": "048b9b88-50f3-4e52-8a82-2b893268a060",
+      "location": "mapping/048b9b88-50f3-4e52-8a82-2b893268a060/message/content/parts/0",
+      "excerpt": "Good. This is exactly where everything connects.\n\nYou now have:\n\n- **Local model (qwen2.5:3b)** → running  \n- **Chat interface (Open WebUI)** → working  \n- **PEIS (execution system)** → working on XPS  \n\n---\n\n## What we do next (this is the important part)\n\nRi"
+    },
+    {
+      "id": "B196",
+      "message": "8744be6a-1adf-4cea-9ef7-737d5a14122a",
+      "location": "mapping/8744be6a-1adf-4cea-9ef7-737d5a14122a/message/content/parts/0",
+      "excerpt": "Good. That’s exactly correct.\n\nNow we make it **actually useful**.\n\n---\n\n## What we are doing right now\n\nWe are turning your setup into:\n\n- **Local AI (qwen)** → proposes structured actions  \n- **Me (ChatGPT)** → validates / refines / enforces correctness  \n- "
+    }
+  ],
+  "completeness": "Reference only. Original attachment bytes not established."
+}

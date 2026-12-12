@@ -1,0 +1,79 @@
+{
+  "id": "BF8",
+  "description": "dd7bc7aa-c0d8-4f44-aad4-a89ebbf1dfbb.png — Local model and Open WebUI setup, B192–B194",
+  "category": "screenshot",
+  "source": "BF8",
+  "version": null,
+  "historical_status": "referenced upload",
+  "repository_presence": "metadata only",
+  "recovery_status": "MISSING_SOURCE_NOT_LOCATED",
+  "verification": "reference verified, original bytes unavailable",
+  "form": "standalone attachment reference",
+  "destination": null,
+  "provenance": {
+    "conversation": "PEIS - IMP cont a",
+    "conversation_id": "69c9a38e-4114-83e8-87f4-5f888dce02a6",
+    "raw_archive": "extracted_chats/PEIS - IMP cont a_69c9a38e-4114-83e8-87f4-5f888dce02a6.raw.json",
+    "raw_archive_sha256": "fdef10e19720153b90f0a5debd220202b0f667bf5cd8bb4bbbae540a87e42d41",
+    "node": "efb2b25d-4b26-435a-b923-659f049eb9de",
+    "message": "efb2b25d-4b26-435a-b923-659f049eb9de",
+    "branch": "active",
+    "role": "user",
+    "timestamp": 1774832140.601,
+    "timestamp_utc": "2026-03-30T00:55:40.601000+00:00",
+    "source_location": "mapping/efb2b25d-4b26-435a-b923-659f049eb9de/message/metadata/attachments/0",
+    "evidence_type": "attachment reference",
+    "payload_sha256": null,
+    "markdown": null,
+    "markdown_start": null,
+    "raw_node_bytes": [
+      732092,
+      734629
+    ],
+    "raw_node_sha256": "7135a9cc8378f58c246b8d35ffdad1ad6d066e8f5657687119439baecad69f40"
+  },
+  "related": [
+    "B193",
+    "B192",
+    "B194"
+  ],
+  "notes": "Check original ChatGPT data export, source device and backups by attachment ID, filename and size. Only one raw export references this ID or filename. No image in reachable Git paths. Discussion describes context only. ",
+  "attachment": {
+    "id": "file_000000007e9871fda2259b38b8cd3f4c",
+    "size": 100587,
+    "name": "dd7bc7aa-c0d8-4f44-aad4-a89ebbf1dfbb.png",
+    "mime_type": "image/png",
+    "width": 992,
+    "height": 1072,
+    "source": "local",
+    "is_big_paste": false,
+    "pointers": [
+      "sediment://file_000000007e9871fda2259b38b8cd3f4c"
+    ]
+  },
+  "archive_lead": "Possible separate media archive or original device. Unconfirmed.",
+  "reference_exports": [
+    "PEIS - IMP cont a_69c9a38e-4114-83e8-87f4-5f888dce02a6.raw.json"
+  ],
+  "context": [
+    {
+      "id": "B193",
+      "message": "efb2b25d-4b26-435a-b923-659f049eb9de",
+      "location": "mapping/efb2b25d-4b26-435a-b923-659f049eb9de/message/metadata/attachments/0",
+      "excerpt": ""
+    },
+    {
+      "id": "B192",
+      "message": "68bbe480-0865-4c7f-a6f7-ece4c002aed9",
+      "location": "mapping/68bbe480-0865-4c7f-a6f7-ece4c002aed9/message/content/parts/0",
+      "excerpt": "Good. Environment is stable. No more setup friction.\n\nNow we move to the part that actually makes this useful.\n\n---\n\n## Step\n\nFrom your **Steam Deck browser**, open:\n\n👉 http://localhost:3000\n\nConfirm:\n- Open WebUI loads\n- you can select your local model (`qwen"
+    },
+    {
+      "id": "B194",
+      "message": "048b9b88-50f3-4e52-8a82-2b893268a060",
+      "location": "mapping/048b9b88-50f3-4e52-8a82-2b893268a060/message/content/parts/0",
+      "excerpt": "Good. This is exactly where everything connects.\n\nYou now have:\n\n- **Local model (qwen2.5:3b)** → running  \n- **Chat interface (Open WebUI)** → working  \n- **PEIS (execution system)** → working on XPS  \n\n---\n\n## What we do next (this is the important part)\n\nRi"
+    }
+  ],
+  "completeness": "Reference only. Original attachment bytes not established."
+}

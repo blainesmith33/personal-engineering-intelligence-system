@@ -1,0 +1,79 @@
+{
+  "id": "BF10",
+  "description": "d7742ad8-70b2-45fd-8fe5-0d55b4f0060c.png — Mount state with terminal paste, B205–B210",
+  "category": "screenshot",
+  "source": "BF10",
+  "version": null,
+  "historical_status": "referenced upload",
+  "repository_presence": "metadata only",
+  "recovery_status": "MISSING_SOURCE_NOT_LOCATED",
+  "verification": "reference verified, original bytes unavailable",
+  "form": "standalone attachment reference",
+  "destination": null,
+  "provenance": {
+    "conversation": "PEIS - IMP cont a",
+    "conversation_id": "69c9a38e-4114-83e8-87f4-5f888dce02a6",
+    "raw_archive": "extracted_chats/PEIS - IMP cont a_69c9a38e-4114-83e8-87f4-5f888dce02a6.raw.json",
+    "raw_archive_sha256": "fdef10e19720153b90f0a5debd220202b0f667bf5cd8bb4bbbae540a87e42d41",
+    "node": "6080cc99-8ff0-4508-b38c-995dc378cae0",
+    "message": "6080cc99-8ff0-4508-b38c-995dc378cae0",
+    "branch": "active",
+    "role": "user",
+    "timestamp": 1774833302.33,
+    "timestamp_utc": "2026-03-30T01:15:02.330000+00:00",
+    "source_location": "mapping/6080cc99-8ff0-4508-b38c-995dc378cae0/message/metadata/attachments/0",
+    "evidence_type": "attachment reference",
+    "payload_sha256": null,
+    "markdown": null,
+    "markdown_start": null,
+    "raw_node_bytes": [
+      773380,
+      776197
+    ],
+    "raw_node_sha256": "5803a0990c09835dd81d80d159c19f97aebace56ae15861eb67bec507cf1d54f"
+  },
+  "related": [
+    "B207",
+    "B206",
+    "B208"
+  ],
+  "notes": "Check original ChatGPT data export, source device and backups by attachment ID, filename and size. Only one raw export references this ID or filename. No image in reachable Git paths. Discussion describes context only. ",
+  "attachment": {
+    "id": "file_00000000745871fd8d7ce0630d120cdd",
+    "size": 61100,
+    "name": "d7742ad8-70b2-45fd-8fe5-0d55b4f0060c.png",
+    "mime_type": "image/png",
+    "width": 960,
+    "height": 1030,
+    "source": "local",
+    "is_big_paste": false,
+    "pointers": [
+      "sediment://file_00000000745871fd8d7ce0630d120cdd"
+    ]
+  },
+  "archive_lead": "Possible separate media archive or original device. Unconfirmed.",
+  "reference_exports": [
+    "PEIS - IMP cont a_69c9a38e-4114-83e8-87f4-5f888dce02a6.raw.json"
+  ],
+  "context": [
+    {
+      "id": "B207",
+      "message": "6080cc99-8ff0-4508-b38c-995dc378cae0",
+      "location": "mapping/6080cc99-8ff0-4508-b38c-995dc378cae0/message/content/parts/1",
+      "excerpt": "(deck@steamdeck xps_peis)$ mount | grep xps_peis || true && \\\necho && \\\nls -ld /home/deck/mnt/xps_peis 2>/dev/null || true && \\\necho && \\\nls /home/deck/mnt/xps_peis 2>&1 | head\n\ndrwxr-xr-x 2 deck deck 4096 Mar 29 11:23 /home/deck/mnt/xps_peis\n\n(deck@steamdeck "
+    },
+    {
+      "id": "B206",
+      "message": "91f2f3b5-1542-456a-befb-8f23659cba5f",
+      "location": "mapping/91f2f3b5-1542-456a-befb-8f23659cba5f/message/content/parts/0",
+      "excerpt": "## Step\n\nOn the **Steam Deck**, verify the mount state directly:\n\n```bash\nmount | grep xps_peis || true && \\\necho && \\\nls -ld /home/deck/mnt/xps_peis 2>/dev/null || true && \\\necho && \\\nls /home/deck/mnt/xps_peis 2>&1 | head\n```"
+    },
+    {
+      "id": "B208",
+      "message": "e6a11d83-875f-4f3f-b98d-785bab227e71",
+      "location": "mapping/e6a11d83-875f-4f3f-b98d-785bab227e71/message/content/parts/0",
+      "excerpt": "## Step\n\nRemount `xps_peis` from the Steam Deck:\n\n```bash\nmkdir -p /home/deck/mnt/xps_peis && \\\nsshfs kimberly@192.168.1.253:/home/kimberly/peis /home/deck/mnt/xps_peis\n```"
+    }
+  ],
+  "completeness": "Reference only. Original attachment bytes not established."
+}

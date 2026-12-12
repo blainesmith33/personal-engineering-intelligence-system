@@ -1,0 +1,79 @@
+{
+  "id": "IF5",
+  "description": "8c6c4b8e-a880-4e20-93c1-bd2d2fc6a166.png — Deck mount and core scaffolding, discussed in I034–I036",
+  "category": "screenshot",
+  "source": "IF5",
+  "version": null,
+  "historical_status": "referenced upload",
+  "repository_presence": "metadata only",
+  "recovery_status": "MISSING_SOURCE_NOT_LOCATED",
+  "verification": "reference verified, original bytes unavailable",
+  "form": "standalone attachment reference",
+  "destination": null,
+  "provenance": {
+    "conversation": "PEIS - Project Index",
+    "conversation_id": "69c96513-b4d8-83e8-9f09-58676374c3e6",
+    "raw_archive": "extracted_chats/PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.raw.json",
+    "raw_archive_sha256": "10899458d9eadda1e816ea5013a75c01653fbacc2fad4eeab8591b99a4ce11d0",
+    "node": "e7edf82d-a474-415d-9ad0-6b6c47e04b6c",
+    "message": "e7edf82d-a474-415d-9ad0-6b6c47e04b6c",
+    "branch": "active",
+    "role": "user",
+    "timestamp": 1774808744.693,
+    "timestamp_utc": "2026-03-29T18:25:44.693000+00:00",
+    "source_location": "mapping/e7edf82d-a474-415d-9ad0-6b6c47e04b6c/message/metadata/attachments/0",
+    "evidence_type": "attachment reference",
+    "payload_sha256": null,
+    "markdown": null,
+    "markdown_start": null,
+    "raw_node_bytes": [
+      208228,
+      210765
+    ],
+    "raw_node_sha256": "94f321cf9e4d163b273bcefad2dc6ad4dc97ea76c1fadc32a3772caa5d7d3081"
+  },
+  "related": [
+    "I035",
+    "I034",
+    "I036"
+  ],
+  "notes": "Check original ChatGPT data export, source device and backups by attachment ID, filename and size. Only one raw export references this ID or filename. No image in reachable Git paths. Discussion describes context only. ",
+  "attachment": {
+    "id": "file_00000000660c71fbbd36f45e0120af13",
+    "size": 228563,
+    "name": "8c6c4b8e-a880-4e20-93c1-bd2d2fc6a166.png",
+    "mime_type": "image/png",
+    "width": 960,
+    "height": 1030,
+    "source": "local",
+    "is_big_paste": false,
+    "pointers": [
+      "sediment://file_00000000660c71fbbd36f45e0120af13"
+    ]
+  },
+  "archive_lead": "Possible separate media archive or original device. Unconfirmed.",
+  "reference_exports": [
+    "PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.raw.json"
+  ],
+  "context": [
+    {
+      "id": "I035",
+      "message": "e7edf82d-a474-415d-9ad0-6b6c47e04b6c",
+      "location": "mapping/e7edf82d-a474-415d-9ad0-6b6c47e04b6c/message/metadata/attachments/0",
+      "excerpt": ""
+    },
+    {
+      "id": "I034",
+      "message": "ced96fbc-6ded-458b-b9a1-c2d1db8519c6",
+      "location": "mapping/ced96fbc-6ded-458b-b9a1-c2d1db8519c6/message/content/parts/0",
+      "excerpt": "That is correct.\n\nFrom the Steam Deck, the mounted working path should be:\n\n```bash\n/home/deck/mnt/xps_peis/src/peis/core/\n```\n\nThat corresponds to the authoritative XPS path:\n\n```bash\n/home/kimberly/peis/src/peis/core/\n```\n\nSo your setup is now:\n\n- **Authorit"
+    },
+    {
+      "id": "I036",
+      "message": "6106e752-95a7-4f51-948a-db29220d63eb",
+      "location": "mapping/6106e752-95a7-4f51-948a-db29220d63eb/message/content/parts/0",
+      "excerpt": "This is **correct and clean**. No issues.\n\nYou now have:\n\n- Proper isolation (`xps_peis` separate from `xps_cics`)\n- Correct package root (`src/peis`)\n- Core module directory (`core/`)\n- `__init__.py` in place (package is importable)\n\n👉 This satisfies:\n- deter"
+    }
+  ],
+  "completeness": "Reference only. Original attachment bytes not established."
+}

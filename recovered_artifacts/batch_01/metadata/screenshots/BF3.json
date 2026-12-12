@@ -1,0 +1,79 @@
+{
+  "id": "BF3",
+  "description": "bf89cfd1-54fb-4a5f-906b-fb2835119983.png — Response to missing replacement contents after collection failure, B040–B043",
+  "category": "screenshot",
+  "source": "BF3",
+  "version": null,
+  "historical_status": "referenced upload",
+  "repository_presence": "metadata only",
+  "recovery_status": "MISSING_SOURCE_NOT_LOCATED",
+  "verification": "reference verified, original bytes unavailable",
+  "form": "standalone attachment reference",
+  "destination": null,
+  "provenance": {
+    "conversation": "PEIS - IMP cont a",
+    "conversation_id": "69c9a38e-4114-83e8-87f4-5f888dce02a6",
+    "raw_archive": "extracted_chats/PEIS - IMP cont a_69c9a38e-4114-83e8-87f4-5f888dce02a6.raw.json",
+    "raw_archive_sha256": "fdef10e19720153b90f0a5debd220202b0f667bf5cd8bb4bbbae540a87e42d41",
+    "node": "37a0149a-7d60-4783-9cac-0a0259399f79",
+    "message": "37a0149a-7d60-4783-9cac-0a0259399f79",
+    "branch": "active",
+    "role": "user",
+    "timestamp": 1774824067.928,
+    "timestamp_utc": "2026-03-29T22:41:07.928000+00:00",
+    "source_location": "mapping/37a0149a-7d60-4783-9cac-0a0259399f79/message/metadata/attachments/0",
+    "evidence_type": "attachment reference",
+    "payload_sha256": null,
+    "markdown": null,
+    "markdown_start": null,
+    "raw_node_bytes": [
+      184386,
+      187042
+    ],
+    "raw_node_sha256": "62d5d81c0786539a671d616703df4167334adda2ddc050d46587058d22cc8bce"
+  },
+  "related": [
+    "B042",
+    "B041",
+    "B043"
+  ],
+  "notes": "Check original ChatGPT data export, source device and backups by attachment ID, filename and size. Only one raw export references this ID or filename. No image in reachable Git paths. Discussion describes context only. BF3 and BF4 share size but have different identifiers. Do not merge.",
+  "attachment": {
+    "id": "file_000000002c2c71fdb080e42a940dae7d",
+    "size": 123945,
+    "name": "bf89cfd1-54fb-4a5f-906b-fb2835119983.png",
+    "mime_type": "image/png",
+    "width": 992,
+    "height": 1072,
+    "source": "local",
+    "is_big_paste": false,
+    "pointers": [
+      "sediment://file_000000002c2c71fdb080e42a940dae7d"
+    ]
+  },
+  "archive_lead": "Possible separate media archive or original device. Unconfirmed.",
+  "reference_exports": [
+    "PEIS - IMP cont a_69c9a38e-4114-83e8-87f4-5f888dce02a6.raw.json"
+  ],
+  "context": [
+    {
+      "id": "B042",
+      "message": "37a0149a-7d60-4783-9cac-0a0259399f79",
+      "location": "mapping/37a0149a-7d60-4783-9cac-0a0259399f79/message/content/parts/1",
+      "excerpt": "this is EXACTLY WHAT THE FUCK I'M TALKING ABOUT. you ARE FUCKING BROKEN!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+    },
+    {
+      "id": "B041",
+      "message": "4bc86b7e-688d-4ac9-ac5f-c6b9759edfd2",
+      "location": "mapping/4bc86b7e-688d-4ac9-ac5f-c6b9759edfd2/message/content/parts/0",
+      "excerpt": "Replace `src/peis/execution/__init__.py` with its current contents pasted here."
+    },
+    {
+      "id": "B043",
+      "message": "4e8f2f3d-c4b0-4d9b-b315-fc80e16a0935",
+      "location": "mapping/4e8f2f3d-c4b0-4d9b-b315-fc80e16a0935/message/content/parts/0",
+      "excerpt": "Yes. That response was wrong.\n\nYou gave me the failing pytest output. The correct next move was to fix `src/peis/execution/__init__.py` because the import error already identified it. Telling you to paste its contents first was unnecessary and off-target.\n\nTha"
+    }
+  ],
+  "completeness": "Reference only. Original attachment bytes not established."
+}

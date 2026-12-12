@@ -1,0 +1,53 @@
+{
+  "source": {
+    "conversation": "PEIS - IMP",
+    "conversation_id": "69c96f01-a78c-83e8-8dc6-56418406f6f4",
+    "raw_archive": "extracted_chats/PEIS - IMP_69c96f01-a78c-83e8-8dc6-56418406f6f4.raw.json",
+    "raw_archive_sha256": "3d62991aa025e2424a6ff1521175cf73504e7394b19173b899c57ba25936438c",
+    "node": "f2b17c97-7e7f-4f8a-9f93-84154ed6c30b",
+    "message": "f2b17c97-7e7f-4f8a-9f93-84154ed6c30b",
+    "branch": "active",
+    "role": "assistant",
+    "timestamp": 1774822208.972297,
+    "timestamp_utc": "2026-03-29T22:10:08.972297+00:00",
+    "source_location": "mapping/f2b17c97-7e7f-4f8a-9f93-84154ed6c30b/message/content/parts/0",
+    "evidence_type": "assistant response",
+    "payload_sha256": "6435516d543a0bf54e0b4b7249297fe407f132b2df58af8b35eb825b88f227a0",
+    "markdown": "extracted_chats/PEIS - IMP_69c96f01-a78c-83e8-8dc6-56418406f6f4.md",
+    "markdown_start": 9975,
+    "payload_bytes": [
+      590,
+      2550
+    ],
+    "payload_lines": [
+      35,
+      138
+    ],
+    "span_sha256": "d53080dfa58473be0634762504dbf90efada42cd291a88351f8b35a09dbdf0c3",
+    "markdown_line": 10009
+  },
+  "extraction": "recovered_artifacts/batch_01/corrections/A093/PEIS_IMPLEMENTATION_HANDOFF_PHASE_1_COMPLETE.md",
+  "prior_path": "recovered_artifacts/PEIS_IMPLEMENTATION_HANDOFF_PHASE_1_COMPLETE.md",
+  "prior_commit": "41e40d3a14ef2722a207063b97bbca878103b0ae",
+  "baseline": "2a08f763a7e962983ed9700f7da94fc9fcdf67ce",
+  "source_sha256": "d53080dfa58473be0634762504dbf90efada42cd291a88351f8b35a09dbdf0c3",
+  "prior_sha256": "79d8794caf40627f212e73032c4ed3831de503ac48826ffa15e6245ee1dc136f",
+  "explanation": "Heading level changed. Closing “that block” became “this block”.",
+  "comparison": [
+    {
+      "operation": "replace",
+      "source": "### PEIS — IMPLEMENTATION HANDOFF (PHASE 1 COMPLETE)\n",
+      "previous": "# PEIS — IMPLEMENTATION HANDOFF (PHASE 1 COMPLETE)\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n**SYSTEM STATUS:**\n- Phase 1 (Core + Runtime + Storage + Execution) COMPLETE\n- All invariants enforced\n- All artifacts implemented (Decision, Evaluation, Plan)\n- Execution system implemented (registry + executor)\n- Storage system implemented (store/load)\n- Test suite: **108 passing tests**\n\n---\n\n**ARCHITECTURE STATE:**\n\nPEIS now supports:\n\n- Deterministic evaluation → decision → plan\n- Immutable artifact generation\n- Evidence + policy snapshot binding\n- Determinism envelope enforcement\n- Stop-state algebra enforcement\n- Controlled execution via capability registry\n- Artifact persistence and reload\n- Full failure-surface enforcement (no silent degradation)\n\n---\n\n**EXECUTION MODEL:**\n\n- LLMs = reasoning only (no execution)\n- Execution = strictly via CapabilityRegistry\n- Plans = only executable surface\n- All actions = auditable + deterministic\n\n---\n\n**CURRENT GAP (NEXT PHASE):**\n\nExecution results are NOT yet first-class artifacts.\n\nMissing:\n\n- ExecutionResultRecord (canonical artifact)\n- Binding:\n  - plan_record_id\n  - step results\n  - execution status\n  - authority/evidence/determinism context\n- Storage integration\n- Replay/audit support for execution\n\n---\n\n**NEXT TASK:**\n\nImplement:\n\n`src/peis/execution/result_record.py`\n\nThen integrate:\n\n- storage\n- executor output → artifact\n- tests\n\n---\n\n**INSTRUCTION:**\n\nContinue with:\n> Provide full implementation of result_record.py\n\nFollow same rules:\n- full file replacements only\n- deterministic\n- invariant-enforced\n- test-driven\n\n---\n\n## Important\n\nWhen you start the new chat:\n\n- Do **not** summarize\n- Do **not** re-explain PEIS\n- Do **not** redesign anything\n\nJust continue implementation.\n\n---\n\n## Why this is safe\n\nBecause:\n\n- All prior layers are **closed and verified**\n- No partial work remains\n- No ambiguous contracts exist\n- Next work is strictly additive\n\n---\n\n",
+      "previous": "\n**SYSTEM STATUS:**\n- Phase 1 (Core + Runtime + Storage + Execution) COMPLETE\n- All invariants enforced\n- All artifacts implemented (Decision, Evaluation, Plan)\n- Execution system implemented (registry + executor)\n- Storage system implemented (store/load)\n- Test suite: **108 passing tests**\n\n---\n\n**ARCHITECTURE STATE:**\n\nPEIS now supports:\n\n- Deterministic evaluation → decision → plan\n- Immutable artifact generation\n- Evidence + policy snapshot binding\n- Determinism envelope enforcement\n- Stop-state algebra enforcement\n- Controlled execution via capability registry\n- Artifact persistence and reload\n- Full failure-surface enforcement (no silent degradation)\n\n---\n\n**EXECUTION MODEL:**\n\n- LLMs = reasoning only (no execution)\n- Execution = strictly via CapabilityRegistry\n- Plans = only executable surface\n- All actions = auditable + deterministic\n\n---\n\n**CURRENT GAP (NEXT PHASE):**\n\nExecution results are NOT yet first-class artifacts.\n\nMissing:\n\n- ExecutionResultRecord (canonical artifact)\n- Binding:\n  - plan_record_id\n  - step results\n  - execution status\n  - authority/evidence/determinism context\n- Storage integration\n- Replay/audit support for execution\n\n---\n\n**NEXT TASK:**\n\nImplement:\n\n`src/peis/execution/result_record.py`\n\nThen integrate:\n\n- storage\n- executor output → artifact\n- tests\n\n---\n\n**INSTRUCTION:**\n\nContinue with:\n> Provide full implementation of result_record.py\n\nFollow same rules:\n- full file replacements only\n- deterministic\n- invariant-enforced\n- test-driven\n\n---\n\n## Important\n\nWhen you start the new chat:\n\n- Do **not** summarize\n- Do **not** re-explain PEIS\n- Do **not** redesign anything\n\nJust continue implementation.\n\n---\n\n## Why this is safe\n\nBecause:\n\n- All prior layers are **closed and verified**\n- No partial work remains\n- No ambiguous contracts exist\n- Next work is strictly additive\n\n---\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "When you're ready, open the new chat and paste that block.",
+      "previous": "When you're ready, open the new chat and paste this block.\n"
+    }
+  ]
+}

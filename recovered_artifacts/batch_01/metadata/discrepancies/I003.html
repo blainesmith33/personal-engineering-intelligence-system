@@ -1,0 +1,229 @@
+<!doctype html><meta charset="utf-8"><title>I003 comparison</title><style>body{font:16px system-ui;margin:2em;color:#142034}table{width:100%;table-layout:fixed;border-collapse:collapse}td,th{border:1px solid #bbb;padding:6px;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}tr.changed{background:#fff0c9}p{overflow-wrap:anywhere}</style><h1>I003 · LOCK_08_IDENTITY_AUTHORITY_BOUNDARY_ORIGINAL.md</h1><p>Includes separator and dangling NEXT STEP after final status.</p><p>Amber rows show changes. The adjacent JSON file retains exact strings including line endings.</p><pre>{
+  &quot;source&quot;: {
+    &quot;conversation&quot;: &quot;PEIS - Project Index&quot;,
+    &quot;conversation_id&quot;: &quot;69c96513-b4d8-83e8-9f09-58676374c3e6&quot;,
+    &quot;raw_archive&quot;: &quot;extracted_chats/PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.raw.json&quot;,
+    &quot;raw_archive_sha256&quot;: &quot;10899458d9eadda1e816ea5013a75c01653fbacc2fad4eeab8591b99a4ce11d0&quot;,
+    &quot;node&quot;: &quot;f335122b-b723-4e48-b152-7a8ee5c272b1&quot;,
+    &quot;message&quot;: &quot;f335122b-b723-4e48-b152-7a8ee5c272b1&quot;,
+    &quot;branch&quot;: &quot;active&quot;,
+    &quot;role&quot;: &quot;assistant&quot;,
+    &quot;timestamp&quot;: 1774806671.608697,
+    &quot;timestamp_utc&quot;: &quot;2026-03-29T17:51:11.608697+00:00&quot;,
+    &quot;source_location&quot;: &quot;mapping/f335122b-b723-4e48-b152-7a8ee5c272b1/message/content/parts/0&quot;,
+    &quot;evidence_type&quot;: &quot;assistant response&quot;,
+    &quot;payload_sha256&quot;: &quot;c04e5ddacba35cbcee35223d85a0be488d0525da7ba948b56fae15fcdb745045&quot;,
+    &quot;markdown&quot;: &quot;extracted_chats/PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.md&quot;,
+    &quot;markdown_start&quot;: 265,
+    &quot;payload_bytes&quot;: [
+      288,
+      2019
+    ],
+    &quot;payload_lines&quot;: [
+      9,
+      101
+    ],
+    &quot;span_sha256&quot;: &quot;62464205aa94db9120d4ffc40f8a4b03f23332e76c12999c05f6dde9053596a0&quot;,
+    &quot;markdown_line&quot;: 273
+  },
+  &quot;extraction&quot;: &quot;recovered_artifacts/batch_01/corrections/I003/LOCK_08_IDENTITY_AUTHORITY_BOUNDARY_ORIGINAL.md&quot;,
+  &quot;prior_path&quot;: &quot;recovered_artifacts/governance_locks/LOCK_08_IDENTITY_AUTHORITY_BOUNDARY_ORIGINAL.md&quot;,
+  &quot;prior_commit&quot;: &quot;74d181af5fb14c02d4cb56abd42b2b98d1179c50&quot;,
+  &quot;baseline&quot;: &quot;2a08f763a7e962983ed9700f7da94fc9fcdf67ce&quot;,
+  &quot;source_sha256&quot;: &quot;62464205aa94db9120d4ffc40f8a4b03f23332e76c12999c05f6dde9053596a0&quot;,
+  &quot;prior_sha256&quot;: &quot;ecd77716d3335a13bba698d1b8f9092d9422cb8bb65f73b5ef2e37e10633904d&quot;,
+  &quot;explanation&quot;: &quot;Includes separator and dangling NEXT STEP after final status.&quot;
+}
+</pre><table><tr><th>Conversation excerpt</th><th>Previous recovery</th></tr><tr class="changed"><td><pre><span></span></pre></td><td><pre><span></span>&lt;!-- Historical source: extracted_chats/PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.md, lines 273-369. Preserved as originally recorded. --&gt;
+
+</pre></td></tr><tr class="same"><td><pre><span></span># 🔒 LOCK 8 — IDENTITY AUTHORITY BOUNDARY (FINAL)
+
+**STATUS:** LOCKED  
+**SCOPE:** Global (applies to all subsystems)
+
+---
+
+## 🧭 RULE
+
+**Identity may only become authoritative (GA0) through explicit promotion.**
+
+No subsystem is permitted to directly emit GA0 from:
+- raw corpus interpretation
+- retrieval results
+- inference
+- generated outputs
+
+---
+
+## 🧱 ALLOWED PATH
+
+All identity must follow this lifecycle:
+
+```
+GA7 (generated)
+→ GA6 (inferred)
+→ VALIDATED (persisted validation artifact)
+→ GA0 (authoritative identity)
+```
+
+---
+
+## 🚫 HARD PROHIBITIONS
+
+The following are explicitly forbidden:
+
+- Pipeline 1 creating GA0 directly  
+- Registry ingest creating GA0 from structure alone  
+- Retrieval defining identity  
+- Writer outputs becoming identity without promotion  
+- Inference bypassing validation  
+
+---
+
+## 🧪 VALIDATION REQUIREMENTS (FOR PROMOTION)
+
+To promote to GA0, the system MUST verify:
+
+- identity conflict resolution
+- authority correctness
+- evidence binding present
+- schema compliance
+- determinism envelope consistency
+
+Failure in any → **promotion denied**
+
+---
+
+## 🧠 DESIGN INTENT (CLARIFICATION)
+
+This lock enforces:
+
+- **Structure-first identity, not retrieval-first**
+- **Auditability of existence**
+- **Prevention of identity explosion (e.g., 6,000+ false projects)**
+- **Deterministic project counts**
+
+---
+
+## 🔗 SYSTEM IMPACT
+
+This lock governs:
+
+- Pipeline 1 (Knowledge Processing)
+- Registry / Identity
+- Writer subsystem
+- Promotion engine
+- Relationship model (indirectly)
+
+---
+
+## 📌 CONSEQUENCE
+
+If any subsystem produces GA0 outside this path:
+
+→ **SYSTEM VIOLATION**  
+→ MUST halt and escalate
+
+---
+
+## ✅ STATUS
+
+**LOCK 8 — FINALIZED AND BINDING**
+</pre></td><td><pre><span></span># 🔒 LOCK 8 — IDENTITY AUTHORITY BOUNDARY (FINAL)
+
+**STATUS:** LOCKED  
+**SCOPE:** Global (applies to all subsystems)
+
+---
+
+## 🧭 RULE
+
+**Identity may only become authoritative (GA0) through explicit promotion.**
+
+No subsystem is permitted to directly emit GA0 from:
+- raw corpus interpretation
+- retrieval results
+- inference
+- generated outputs
+
+---
+
+## 🧱 ALLOWED PATH
+
+All identity must follow this lifecycle:
+
+```
+GA7 (generated)
+→ GA6 (inferred)
+→ VALIDATED (persisted validation artifact)
+→ GA0 (authoritative identity)
+```
+
+---
+
+## 🚫 HARD PROHIBITIONS
+
+The following are explicitly forbidden:
+
+- Pipeline 1 creating GA0 directly  
+- Registry ingest creating GA0 from structure alone  
+- Retrieval defining identity  
+- Writer outputs becoming identity without promotion  
+- Inference bypassing validation  
+
+---
+
+## 🧪 VALIDATION REQUIREMENTS (FOR PROMOTION)
+
+To promote to GA0, the system MUST verify:
+
+- identity conflict resolution
+- authority correctness
+- evidence binding present
+- schema compliance
+- determinism envelope consistency
+
+Failure in any → **promotion denied**
+
+---
+
+## 🧠 DESIGN INTENT (CLARIFICATION)
+
+This lock enforces:
+
+- **Structure-first identity, not retrieval-first**
+- **Auditability of existence**
+- **Prevention of identity explosion (e.g., 6,000+ false projects)**
+- **Deterministic project counts**
+
+---
+
+## 🔗 SYSTEM IMPACT
+
+This lock governs:
+
+- Pipeline 1 (Knowledge Processing)
+- Registry / Identity
+- Writer subsystem
+- Promotion engine
+- Relationship model (indirectly)
+
+---
+
+## 📌 CONSEQUENCE
+
+If any subsystem produces GA0 outside this path:
+
+→ **SYSTEM VIOLATION**  
+→ MUST halt and escalate
+
+---
+
+## ✅ STATUS
+
+**LOCK 8 — FINALIZED AND BINDING**
+</pre></td></tr><tr class="changed"><td><pre><span></span></pre></td><td><pre><span></span>
+---
+
+# ▶️ NEXT STEP
+</pre></td></tr></table>

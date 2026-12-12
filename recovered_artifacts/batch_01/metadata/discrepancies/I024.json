@@ -1,0 +1,413 @@
+{
+  "source": {
+    "conversation": "PEIS - Project Index",
+    "conversation_id": "69c96513-b4d8-83e8-9f09-58676374c3e6",
+    "raw_archive": "extracted_chats/PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.raw.json",
+    "raw_archive_sha256": "10899458d9eadda1e816ea5013a75c01653fbacc2fad4eeab8591b99a4ce11d0",
+    "node": "5acc8b53-1817-4c2e-b79a-74c831ed65d7",
+    "message": "5acc8b53-1817-4c2e-b79a-74c831ed65d7",
+    "branch": "active",
+    "role": "assistant",
+    "timestamp": 1774807792.111743,
+    "timestamp_utc": "2026-03-29T18:09:52.111743+00:00",
+    "source_location": "mapping/5acc8b53-1817-4c2e-b79a-74c831ed65d7/message/content/parts/0",
+    "evidence_type": "assistant response",
+    "payload_sha256": "955f527e90bf4bdd21460ebe37ecba2e7e47faef63c0b8ebce2e732b347bb27b",
+    "markdown": "extracted_chats/PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.md",
+    "markdown_start": 2752,
+    "payload_bytes": [
+      58,
+      6220
+    ],
+    "payload_lines": [
+      5,
+      427
+    ],
+    "span_sha256": "5cb87b01479899d96ada32b32af3f0dac489c80af44e4a136dc7d6abe23bb02b",
+    "markdown_line": 2756
+  },
+  "extraction": "recovered_artifacts/batch_01/corrections/I024/UNIVERSAL_DESIGN_DOCUMENT_v1.1.md",
+  "prior_path": "docs/UNIVERSAL_DESIGN_DOCUMENT_v1.1.md",
+  "prior_commit": "2417e5323e029e306ea7a03e666e5725c2a0a2a9",
+  "baseline": "2a08f763a7e962983ed9700f7da94fc9fcdf67ce",
+  "source_sha256": "5cb87b01479899d96ada32b32af3f0dac489c80af44e4a136dc7d6abe23bb02b",
+  "prior_sha256": "3480ce00ae1d5a2c8bfe9916ee0c6fc4a082a88e9fa6aba65663bb0a7c30d2d1",
+  "explanation": "Heading, Markdown hard breaks, provenance and trailing editorial material differ.",
+  "comparison": [
+    {
+      "operation": "replace",
+      "source": "# 🔒 UNIVERSAL DESIGN DOCUMENT — v1.1 (CONSOLIDATED, HARDENED)\n",
+      "previous": "# UNIVERSAL DESIGN DOCUMENT — v1.1 (CONSOLIDATED, HARDENED)\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n**SYSTEM:** Self-Optimizing Knowledge + Execution Infrastructure  \n**STATUS:** DESIGN COMPLETE — HARDENED — LOCKED  \n**AUTHORITY LEVEL:** AUTHORITATIVE  \n",
+      "previous": "\n**SYSTEM:** Self-Optimizing Knowledge + Execution Infrastructure  \n**STATUS:** DESIGN COMPLETE — HARDENED — LOCKED  \n**AUTHORITY LEVEL:** AUTHORITATIVE  \n"
+    },
+    {
+      "operation": "replace",
+      "source": "**VERSION:** v1.1  \n",
+      "previous": "**VERSION:** v1.1\n\n> **Recovery provenance:** Recovered from the historical conversation export `extracted_chats/PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.md`, where the complete document appears under the heading “UNIVERSAL DESIGN DOCUMENT — v1.1 (CONSOLIDATED, HARDENED).” The recovered design body is preserved as it appeared in that conversation. This file is a historical design artifact; it is not a claim that every requirement remains current or is implemented in the present repository.\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 1. SYSTEM OVERVIEW\n\n## Mission\n\nTo build a deterministic, governed system that:\n\n",
+      "previous": "\n---\n\n# 1. SYSTEM OVERVIEW\n\n## Mission\n\nTo build a deterministic, governed system that:\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- transforms raw corpus data into structured, retrievable knowledge  \n- preserves identity, authority, and continuity  \n- evaluates and improves itself through evidence  \n- optimizes execution at software and platform levels  \n- operates under strict human authority  \n",
+      "previous": "- transforms raw corpus data into structured, retrievable knowledge\n- preserves identity, authority, and continuity\n- evaluates and improves itself through evidence\n- optimizes execution at software and platform levels\n- operates under strict human authority\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Core Doctrine\n\n",
+      "previous": "\n---\n\n## Core Doctrine\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- Identity defines what exists  \n- Authority defines what is allowed  \n- Evidence defines what happened  \n- Decision defines what changes  \n",
+      "previous": "- Identity defines what exists\n- Authority defines what is allowed\n- Evidence defines what happened\n- Decision defines what changes\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\nNothing else defines reality.\n\n---\n\n# 2. SYSTEM TOPOLOGY (LOCKED)\n\n```\nRAW CORPUS\n   ↓\nPIPELINE 1 — Knowledge Processing\n   ↓\nREGISTRY / IDENTITY\n   ↓\nRETRIEVAL (NON-AUTHORITATIVE)\n   ↓\n-----------------------------------------\n| Writer | EEO | Hardware | Agents |\n-----------------------------------------\n```\n\n---\n\n## Core Layers\n\n",
+      "previous": "\nNothing else defines reality.\n\n---\n\n# 2. SYSTEM TOPOLOGY (LOCKED)\n\n```\nRAW CORPUS\n   ↓\nPIPELINE 1 — Knowledge Processing\n   ↓\nREGISTRY / IDENTITY\n   ↓\nRETRIEVAL (NON-AUTHORITATIVE)\n   ↓\n-----------------------------------------\n| Writer | EEO | Hardware | Agents |\n-----------------------------------------\n```\n\n---\n\n## Core Layers\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- Identity Layer  \n- Authority Layer  \n- Evidence Layer  \n- Decision Layer  \n- Execution Layer  \n",
+      "previous": "- Identity Layer\n- Authority Layer\n- Evidence Layer\n- Decision Layer\n- Execution Layer\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 3. GLOBAL AUTHORITY MODEL (LOCKED)\n\n## Authority Classes\n\n| Class | Meaning |\n|------|--------|\n| GA0 | Authoritative Identity |\n| GA1 | Authoritative Policy |\n| GA2 | Authoritative Internal Decision |\n| GA3 | Authoritative External Reference |\n| GA4 | Observed Evidence |\n| GA5 | Supporting Evidence |\n| GA6 | Inferred |\n| GA7 | Generated |\n\n---\n\n## Precedence\n\n```\nGA0 > GA1 > GA2 > GA3 > GA4 > GA5 > GA6 > GA7\n```\n\n---\n\n## Hard Rules\n\n",
+      "previous": "\n---\n\n# 3. GLOBAL AUTHORITY MODEL (LOCKED)\n\n## Authority Classes\n\n| Class | Meaning |\n|------|--------|\n| GA0 | Authoritative Identity |\n| GA1 | Authoritative Policy |\n| GA2 | Authoritative Internal Decision |\n| GA3 | Authoritative External Reference |\n| GA4 | Observed Evidence |\n| GA5 | Supporting Evidence |\n| GA6 | Inferred |\n| GA7 | Generated |\n\n---\n\n## Precedence\n\n```\nGA0 > GA1 > GA2 > GA3 > GA4 > GA5 > GA6 > GA7\n```\n\n---\n\n## Hard Rules\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- Retrieval NEVER defines identity  \n- Generated NEVER equals authoritative  \n- Inference NEVER bypasses validation  \n- Evidence NEVER equals policy  \n",
+      "previous": "- Retrieval NEVER defines identity\n- Generated NEVER equals authoritative\n- Inference NEVER bypasses validation\n- Evidence NEVER equals policy\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 4. QUERY ANALYSIS + ROUTING (LOCKED)\n\n## Intent Types\n\nIDENTITY, POLICY, CONTINUITY, TECHNICAL, DIAGNOSTIC, OPTIMIZATION, RETRIEVAL, RECOMMENDATION, EXPLORATORY, AMBIGUOUS\n\n---\n\n## Rule\n\n",
+      "previous": "\n---\n\n# 4. QUERY ANALYSIS + ROUTING (LOCKED)\n\n## Intent Types\n\nIDENTITY, POLICY, CONTINUITY, TECHNICAL, DIAGNOSTIC, OPTIMIZATION, RETRIEVAL, RECOMMENDATION, EXPLORATORY, AMBIGUOUS\n\n---\n\n## Rule\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- Intent → determines required authority  \n- Authority → determines allowed sources  \n",
+      "previous": "- Intent → determines required authority\n- Authority → determines allowed sources\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Enforcement\n\n",
+      "previous": "\n---\n\n## Enforcement\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- Hard enforcement (no soft ranking substitution)  \n",
+      "previous": "- Hard enforcement (no soft ranking substitution)\n"
+    },
+    {
+      "operation": "equal",
+      "source": "- Disallowed sources are **ineligible**\n\n---\n\n# 5. RETRIEVAL FAILURE BEHAVIOR (LOCKED)\n\n## Rule\n\n",
+      "previous": "- Disallowed sources are **ineligible**\n\n---\n\n# 5. RETRIEVAL FAILURE BEHAVIOR (LOCKED)\n\n## Rule\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- Authoritative flows → HARD FAIL  \n- Exploratory flows → RESTRICTED RESPONSE  \n",
+      "previous": "- Authoritative flows → HARD FAIL\n- Exploratory flows → RESTRICTED RESPONSE\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Hard Fail\n\n",
+      "previous": "\n---\n\n## Hard Fail\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- stop execution  \n- emit failure artifact  \n- require escalation  \n",
+      "previous": "- stop execution\n- emit failure artifact\n- require escalation\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Restricted Response\n\n",
+      "previous": "\n---\n\n## Restricted Response\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- allowed sources only  \n- explicit incompleteness  \n",
+      "previous": "- allowed sources only\n- explicit incompleteness\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 6. PROMOTION DOCTRINE (LOCKED)\n\n## Lifecycle\n\n```\nGA7 → GA6 → VALIDATED → GA0 / GA1 / GA2\n```\n\n---\n\n## Rules\n\n",
+      "previous": "\n---\n\n# 6. PROMOTION DOCTRINE (LOCKED)\n\n## Lifecycle\n\n```\nGA7 → GA6 → VALIDATED → GA0 / GA1 / GA2\n```\n\n---\n\n## Rules\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- No direct GA0 creation  \n- Promotion requires VALIDATED artifact  \n- No bypass paths  \n",
+      "previous": "- No direct GA0 creation\n- Promotion requires VALIDATED artifact\n- No bypass paths\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 7. VALIDATED ARTIFACT (LOCKED)\n\n## Nature\n\n",
+      "previous": "\n---\n\n# 7. VALIDATED ARTIFACT (LOCKED)\n\n## Nature\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- Persisted transition artifact  \n- Not an authority class  \n",
+      "previous": "- Persisted transition artifact\n- Not an authority class\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Required Fields\n\n",
+      "previous": "\n---\n\n## Required Fields\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- source_object_id  \n- source_authority_class (GA6/GA7)  \n- target_authority_class  \n- validation_checks[]  \n- evidence_binding  \n- policy_snapshot_id  \n- validator_identity  \n- conflict_check_result  \n- source_object_version  \n- result_status  \n",
+      "previous": "- source_object_id\n- source_authority_class (GA6/GA7)\n- target_authority_class\n- validation_checks[]\n- evidence_binding\n- policy_snapshot_id\n- validator_identity\n- conflict_check_result\n- source_object_version\n- result_status\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Result States\n\n",
+      "previous": "\n---\n\n## Result States\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- VALID  \n- INVALID  \n- REQUIRES_REVIEW  \n",
+      "previous": "- VALID\n- INVALID\n- REQUIRES_REVIEW\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 8. EVIDENCE DOCTRINE (LOCKED)\n\n## Rule\n\nIf it wasn’t captured, it didn’t happen.\n\n---\n\n## Evidence Binding\n\n```json\n{\n  \"primary_snapshot_id\": \"ev_<id>\",\n  \"supplemental_snapshot_ids\": []\n}\n```\n\n---\n\n## Requirements\n\n",
+      "previous": "\n---\n\n# 8. EVIDENCE DOCTRINE (LOCKED)\n\n## Rule\n\nIf it wasn’t captured, it didn’t happen.\n\n---\n\n## Evidence Binding\n\n```json\n{\n  \"primary_snapshot_id\": \"ev_<id>\",\n  \"supplemental_snapshot_ids\": []\n}\n```\n\n---\n\n## Requirements\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- exactly one primary  \n- ordered supplemental  \n- deterministic normalization  \n",
+      "previous": "- exactly one primary\n- ordered supplemental\n- deterministic normalization\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 9. DETERMINISM ENVELOPE (LOCKED)\n\n## Required Fields\n\n",
+      "previous": "\n---\n\n# 9. DETERMINISM ENVELOPE (LOCKED)\n\n## Required Fields\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- content_hash  \n- source_object_ids + versions  \n- schema_version  \n- policy_snapshot_id  \n- evidence_binding  \n- extractor_binary_hash  \n- extractor_config_hash  \n- processing_pipeline_version  \n- model_hash (if used)  \n- embedding_model_version  \n- retrieval_set_id  \n",
+      "previous": "- content_hash\n- source_object_ids + versions\n- schema_version\n- policy_snapshot_id\n- evidence_binding\n- extractor_binary_hash\n- extractor_config_hash\n- processing_pipeline_version\n- model_hash (if used)\n- embedding_model_version\n- retrieval_set_id\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Rule\n\nSame inputs → same outputs  \n",
+      "previous": "\n---\n\n## Rule\n\nSame inputs → same outputs  \n"
+    },
+    {
+      "operation": "replace",
+      "source": "Any change → new artifact  \n",
+      "previous": "Any change → new artifact\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 10. PIPELINE 1 — KNOWLEDGE PROCESSING (LOCKED)\n\n## Lifecycle\n\n```\nSource → Normalized → Segment → Embedding → IndexEntry\n```\n\n---\n\n## Rules\n\n",
+      "previous": "\n---\n\n# 10. PIPELINE 1 — KNOWLEDGE PROCESSING (LOCKED)\n\n## Lifecycle\n\n```\nSource → Normalized → Segment → Embedding → IndexEntry\n```\n\n---\n\n## Rules\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- one class per unit  \n- no silent fallback  \n- full provenance  \n- no orphan objects  \n",
+      "previous": "- one class per unit\n- no silent fallback\n- full provenance\n- no orphan objects\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 11. RELATIONSHIP MODEL (LOCKED)\n\n## Types\n\nDERIVES_FROM, IMPLEMENTS, DEPENDS_ON, PRODUCES, CONSUMES, RELATES_TO, CONFLICTS_WITH, SUPPORTS, EXPLAINS, CAUSED_BY, RESOLVES, VERSION_OF\n\n---\n\n## Rule\n\nRelationships are claims → require evidence\n\n---\n\n## Authority\n\n",
+      "previous": "\n---\n\n# 11. RELATIONSHIP MODEL (LOCKED)\n\n## Types\n\nDERIVES_FROM, IMPLEMENTS, DEPENDS_ON, PRODUCES, CONSUMES, RELATES_TO, CONFLICTS_WITH, SUPPORTS, EXPLAINS, CAUSED_BY, RESOLVES, VERSION_OF\n\n---\n\n## Rule\n\nRelationships are claims → require evidence\n\n---\n\n## Authority\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- Pipeline → GA5  \n- Writer → GA6  \n- GA0 relationships require promotion  \n",
+      "previous": "- Pipeline → GA5\n- Writer → GA6\n- GA0 relationships require promotion\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 12. EEO — SOFTWARE OPTIMIZATION (LOCKED)\n\n## Scope\n\n",
+      "previous": "\n---\n\n# 12. EEO — SOFTWARE OPTIMIZATION (LOCKED)\n\n## Scope\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- per-run  \n- reversible  \n- workload-scoped  \n",
+      "previous": "- per-run\n- reversible\n- workload-scoped\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Allowed Outputs\n\n",
+      "previous": "\n---\n\n## Allowed Outputs\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- batch size  \n- precision  \n- checkpointing  \n- device placement  \n",
+      "previous": "- batch size\n- precision\n- checkpointing\n- device placement\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Prohibited\n\n",
+      "previous": "\n---\n\n## Prohibited\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- mid-run tuning  \n- system mutation  \n",
+      "previous": "- mid-run tuning\n- system mutation\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 13. HARDWARE / PLATFORM OPTIMIZATION (LOCKED)\n\n## Scope\n\n",
+      "previous": "\n---\n\n# 13. HARDWARE / PLATFORM OPTIMIZATION (LOCKED)\n\n## Scope\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- host-level  \n- persistent or cross-run  \n- system-level  \n",
+      "previous": "- host-level\n- persistent or cross-run\n- system-level\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Rule\n\n",
+      "previous": "\n---\n\n## Rule\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- recommendation-first  \n- approval-gated  \n- no automatic execution  \n",
+      "previous": "- recommendation-first\n- approval-gated\n- no automatic execution\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 14. EEO vs HARDWARE BOUNDARY (LOCKED)\n\n## Invariant\n\n",
+      "previous": "\n---\n\n# 14. EEO vs HARDWARE BOUNDARY (LOCKED)\n\n## Invariant\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- EEO = run-scoped, reversible  \n- Hardware = system-scoped, persistent  \n",
+      "previous": "- EEO = run-scoped, reversible\n- Hardware = system-scoped, persistent\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 15. HALT BEHAVIOR (LOCKED)\n\n## Types\n\n",
+      "previous": "\n---\n\n# 15. HALT BEHAVIOR (LOCKED)\n\n## Types\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- HALT_CONFLICT  \n- HALT_STRUCTURAL  \n",
+      "previous": "- HALT_CONFLICT\n- HALT_STRUCTURAL\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Rule\n\n",
+      "previous": "\n---\n\n## Rule\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- authoritative execution → STOP  \n- non-authoritative → restricted continuation  \n",
+      "previous": "- authoritative execution → STOP\n- non-authoritative → restricted continuation\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Recovery\n\n",
+      "previous": "\n---\n\n## Recovery\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- requires new evaluation cycle  \n- no automatic resolution  \n",
+      "previous": "- requires new evaluation cycle\n- no automatic resolution\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 16. WRITER SUBSYSTEM (LOCKED)\n\n## Role\n\n",
+      "previous": "\n---\n\n# 16. WRITER SUBSYSTEM (LOCKED)\n\n## Role\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- extraction  \n- structuring  \n- proposal  \n",
+      "previous": "- extraction\n- structuring\n- proposal\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Output Authority\n\n",
+      "previous": "\n---\n\n## Output Authority\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- GA6 / GA7 only  \n",
+      "previous": "- GA6 / GA7 only\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Prohibition\n\n",
+      "previous": "\n---\n\n## Prohibition\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- cannot create authoritative objects  \n",
+      "previous": "- cannot create authoritative objects\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 17. MULTI-AGENT MODEL (LOCKED)\n\n## Roles\n\n",
+      "previous": "\n---\n\n# 17. MULTI-AGENT MODEL (LOCKED)\n\n## Roles\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- User → Authority  \n- Local AI → Memory / Retrieval  \n- ChatGPT → Reasoning  \n",
+      "previous": "- User → Authority\n- Local AI → Memory / Retrieval\n- ChatGPT → Reasoning\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n## Rule\n\n",
+      "previous": "\n---\n\n## Rule\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "User override is absolute  \n",
+      "previous": "User override is absolute\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 18. FAILURE CONDITIONS (LOCKED)\n\nSystem failure if:\n\n",
+      "previous": "\n---\n\n# 18. FAILURE CONDITIONS (LOCKED)\n\nSystem failure if:\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- identity inferred from retrieval  \n- policy bypassed  \n- hardware mutated without approval  \n- ambiguity ignored  \n- generated treated as authoritative  \n",
+      "previous": "- identity inferred from retrieval\n- policy bypassed\n- hardware mutated without approval\n- ambiguity ignored\n- generated treated as authoritative\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n# 19. GLOBAL DOCTRINE\n\n",
+      "previous": "\n---\n\n# 19. GLOBAL DOCTRINE\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "- No silent assumptions  \n- No implicit authority  \n- No hidden state  \n- No nondeterminism  \n",
+      "previous": "- No silent assumptions\n- No implicit authority\n- No hidden state\n- No nondeterminism\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n---\n\n",
+      "previous": "\n---\n\n"
+    },
+    {
+      "operation": "replace",
+      "source": "# 🔒 FINAL STATUS\n",
+      "previous": "# FINAL STATUS\n"
+    },
+    {
+      "operation": "equal",
+      "source": "\n",
+      "previous": "\n"
+    },
+    {
+      "operation": "replace",
+      "source": "**DESIGN v1.1 — FULLY HARDENED — LOCKED**",
+      "previous": "**DESIGN v1.1 — FULLY HARDENED — LOCKED**\n\n---\n\n## Historical recovery note\n\nThis document records the v1.1 design as it was consolidated in the historical conversation. Later implementation work, later governance locks, and subsequent architectural changes are not retroactively inserted into this artifact. Any reconciliation or supersession should be recorded in a separate, explicitly versioned document or addendum so that the original design remains intact.\n"
+    }
+  ]
+}

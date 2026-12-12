@@ -1,0 +1,79 @@
+{
+  "id": "AF2",
+  "description": "cb8020e9-d61f-496b-b858-09ac8cfaa6f4.png — Scaffolding and original seven files, A022–A025",
+  "category": "screenshot",
+  "source": "AF2",
+  "version": null,
+  "historical_status": "referenced upload",
+  "repository_presence": "metadata only",
+  "recovery_status": "MISSING_SOURCE_NOT_LOCATED",
+  "verification": "reference verified, original bytes unavailable",
+  "form": "standalone attachment reference",
+  "destination": null,
+  "provenance": {
+    "conversation": "PEIS - IMP",
+    "conversation_id": "69c96f01-a78c-83e8-8dc6-56418406f6f4",
+    "raw_archive": "extracted_chats/PEIS - IMP_69c96f01-a78c-83e8-8dc6-56418406f6f4.raw.json",
+    "raw_archive_sha256": "3d62991aa025e2424a6ff1521175cf73504e7394b19173b899c57ba25936438c",
+    "node": "f87aa3be-beec-477c-ab03-319ffba93a89",
+    "message": "f87aa3be-beec-477c-ab03-319ffba93a89",
+    "branch": "active",
+    "role": "user",
+    "timestamp": 1774810658.004,
+    "timestamp_utc": "2026-03-29T18:57:38.004000+00:00",
+    "source_location": "mapping/f87aa3be-beec-477c-ab03-319ffba93a89/message/metadata/attachments/0",
+    "evidence_type": "attachment reference",
+    "payload_sha256": null,
+    "markdown": null,
+    "markdown_start": null,
+    "raw_node_bytes": [
+      152909,
+      155989
+    ],
+    "raw_node_sha256": "05781ea4a2ae80a0bd16a684a034a638e80f04b282b4da14acfe34419a2041e5"
+  },
+  "related": [
+    "A022",
+    "A021",
+    "A023"
+  ],
+  "notes": "Check original ChatGPT data export, source device and backups by attachment ID, filename and size. Only one raw export references this ID or filename. No image in reachable Git paths. Discussion describes context only. ",
+  "attachment": {
+    "id": "file_000000009838722f8baa4744c494d090",
+    "size": 10835,
+    "name": "cb8020e9-d61f-496b-b858-09ac8cfaa6f4.png",
+    "mime_type": "image/png",
+    "width": 163,
+    "height": 258,
+    "source": "local",
+    "is_big_paste": false,
+    "pointers": [
+      "sediment://file_000000009838722f8baa4744c494d090"
+    ]
+  },
+  "archive_lead": "Possible separate media archive or original device. Unconfirmed.",
+  "reference_exports": [
+    "PEIS - IMP_69c96f01-a78c-83e8-8dc6-56418406f6f4.raw.json"
+  ],
+  "context": [
+    {
+      "id": "A022",
+      "message": "f87aa3be-beec-477c-ab03-319ffba93a89",
+      "location": "mapping/f87aa3be-beec-477c-ab03-319ffba93a89/message/content/parts/1",
+      "excerpt": "NO, you keep fucking misunderstanding. you keep fucking introducing new files as if they exist. and you want to start on new files WITHOUT THE SCAFFOLDING EXISTING. if you want NEW FILES, then provide the commands for those files. I HAVE created the original 7"
+    },
+    {
+      "id": "A021",
+      "message": "6ae3ad68-4bdd-4bb9-9d52-cdd6cafbf439",
+      "location": "mapping/6ae3ad68-4bdd-4bb9-9d52-cdd6cafbf439/message/content/parts/0",
+      "excerpt": "Run this from your PEIS repo root:\n\n```bash\nmkdir -p /home/deck/mnt/xps_peis/src/peis/core && \\\ntouch /home/deck/mnt/xps_peis/src/peis/__init__.py && \\\ntouch /home/deck/mnt/xps_peis/src/peis/core/__init__.py && \\\ntouch /home/deck/mnt/xps_peis/src/peis/core/aut"
+    },
+    {
+      "id": "A023",
+      "message": "760cc1ca-33fc-443f-993d-74db2cf36b72",
+      "location": "mapping/760cc1ca-33fc-443f-993d-74db2cf36b72/message/content/parts/0",
+      "excerpt": "Correct. Those files do **not** exist yet.\n\nThe only reason they came up is that I was naming the **next possible layer** after core. I should have separated that from actual scaffold instructions.\n\nYour current scaffold is already correct:\n\n```text\nsrc/peis/\n"
+    }
+  ],
+  "completeness": "Reference only. Original attachment bytes not established."
+}

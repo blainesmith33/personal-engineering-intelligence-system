@@ -1,0 +1,80 @@
+{
+  "id": "IF6",
+  "description": "9a675c48-f6ff-4f28-9010-0e74ea05dae1.png — Extractor URL failure, discussed in I042–I048",
+  "category": "screenshot",
+  "source": "IF6",
+  "version": null,
+  "historical_status": "referenced upload",
+  "repository_presence": "metadata only",
+  "recovery_status": "MISSING_SOURCE_NOT_LOCATED",
+  "verification": "reference verified, original bytes unavailable",
+  "form": "standalone attachment reference",
+  "destination": null,
+  "provenance": {
+    "conversation": "PEIS - Project Index",
+    "conversation_id": "69c96513-b4d8-83e8-9f09-58676374c3e6",
+    "raw_archive": "extracted_chats/PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.raw.json",
+    "raw_archive_sha256": "10899458d9eadda1e816ea5013a75c01653fbacc2fad4eeab8591b99a4ce11d0",
+    "node": "e2dadebc-a61d-418d-913b-8ca93321bccb",
+    "message": "e2dadebc-a61d-418d-913b-8ca93321bccb",
+    "branch": "active",
+    "role": "user",
+    "timestamp": 1787685652.86,
+    "timestamp_utc": "2026-08-25T19:20:52.860000+00:00",
+    "source_location": "mapping/e2dadebc-a61d-418d-913b-8ca93321bccb/message/metadata/attachments/0",
+    "evidence_type": "attachment reference",
+    "payload_sha256": null,
+    "markdown": null,
+    "markdown_start": null,
+    "raw_node_bytes": [
+      226618,
+      229246
+    ],
+    "raw_node_sha256": "bbfe09fe187970c63ee7fda7728fd0a8d0e77e362e89ff5c577972db954f8eff"
+  },
+  "related": [
+    "I041",
+    "I040",
+    "I042"
+  ],
+  "notes": "Check original ChatGPT data export, source device and backups by attachment ID, filename and size. Only one raw export references this ID or filename. No image in reachable Git paths. Discussion describes context only. ",
+  "attachment": {
+    "id": "file_00000000c40081fd8968de207b3135a6",
+    "size": 71879,
+    "name": "9a675c48-f6ff-4f28-9010-0e74ea05dae1.png",
+    "mime_type": "image/png",
+    "width": 660,
+    "height": 770,
+    "source": "local",
+    "library_file_id": "libfile_e3c63028a59c8191967427c486c69628",
+    "is_big_paste": false,
+    "pointers": [
+      "sediment://file_00000000c40081fd8968de207b3135a6"
+    ]
+  },
+  "archive_lead": "Possible separate media archive or original device. Unconfirmed.",
+  "reference_exports": [
+    "PEIS - Project Index_69c96513-b4d8-83e8-9f09-58676374c3e6.raw.json"
+  ],
+  "context": [
+    {
+      "id": "I041",
+      "message": "e2dadebc-a61d-418d-913b-8ca93321bccb",
+      "location": "mapping/e2dadebc-a61d-418d-913b-8ca93321bccb/message/metadata/attachments/0",
+      "excerpt": ""
+    },
+    {
+      "id": "I040",
+      "message": "a8eb74c6-7193-45b7-ba89-7f99d77cbd11",
+      "location": "mapping/a8eb74c6-7193-45b7-ba89-7f99d77cbd11/message/content/parts/0",
+      "excerpt": "This chat actually produced quite a few.\n\nWhat's interesting is that they are less about AI and more about **epistemology, governance, reality, and reproducibility**.\n\nThese are the ones that jumped out at me.\n\n---\n\n# Identity / Reality\n\n### Nugget 1\n\n> Identi"
+    },
+    {
+      "id": "I042",
+      "message": "fe6da0a5-7a0c-416d-adbd-b39c23afa863",
+      "location": "mapping/fe6da0a5-7a0c-416d-adbd-b39c23afa863/message/content/parts/0",
+      "excerpt": "I see the problem. The extractor is rejecting this chat because the URL is **not a normal `/c/...` ChatGPT conversation URL**.\n\nFrom your screenshot, this project chat appears to be using a URL beginning with:\n\n`chatgpt.com/g/g-p-...`\n\nYour v0.0.1 proof appare"
+    }
+  ],
+  "completeness": "Reference only. Original attachment bytes not established."
+}

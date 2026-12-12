@@ -1,0 +1,79 @@
+{
+  "id": "AF1",
+  "description": "da6febb9-28a9-4fee-9f2b-8cca55416e67.png — Existing core file choices and cleanup, A006–A008",
+  "category": "screenshot",
+  "source": "AF1",
+  "version": null,
+  "historical_status": "referenced upload",
+  "repository_presence": "metadata only",
+  "recovery_status": "MISSING_SOURCE_NOT_LOCATED",
+  "verification": "reference verified, original bytes unavailable",
+  "form": "standalone attachment reference",
+  "destination": null,
+  "provenance": {
+    "conversation": "PEIS - IMP",
+    "conversation_id": "69c96f01-a78c-83e8-8dc6-56418406f6f4",
+    "raw_archive": "extracted_chats/PEIS - IMP_69c96f01-a78c-83e8-8dc6-56418406f6f4.raw.json",
+    "raw_archive_sha256": "3d62991aa025e2424a6ff1521175cf73504e7394b19173b899c57ba25936438c",
+    "node": "d56bcc1f-d97b-440e-b390-40e371ab6906",
+    "message": "d56bcc1f-d97b-440e-b390-40e371ab6906",
+    "branch": "active",
+    "role": "user",
+    "timestamp": 1774809210.406,
+    "timestamp_utc": "2026-03-29T18:33:30.406000+00:00",
+    "source_location": "mapping/d56bcc1f-d97b-440e-b390-40e371ab6906/message/metadata/attachments/0",
+    "evidence_type": "attachment reference",
+    "payload_sha256": null,
+    "markdown": null,
+    "markdown_start": null,
+    "raw_node_bytes": [
+      59839,
+      62519
+    ],
+    "raw_node_sha256": "ae8f5b5503437867a9a9e50efe70e5648e7c61d33ef4e2ab8ba7bf1be236af18"
+  },
+  "related": [
+    "A006",
+    "A005",
+    "A007"
+  ],
+  "notes": "Check original ChatGPT data export, source device and backups by attachment ID, filename and size. Only one raw export references this ID or filename. No image in reachable Git paths. Discussion describes context only. ",
+  "attachment": {
+    "id": "file_000000009f8871fbbe8b5f61e01bf438",
+    "size": 267086,
+    "name": "da6febb9-28a9-4fee-9f2b-8cca55416e67.png",
+    "mime_type": "image/png",
+    "width": 960,
+    "height": 1030,
+    "source": "local",
+    "is_big_paste": false,
+    "pointers": [
+      "sediment://file_000000009f8871fbbe8b5f61e01bf438"
+    ]
+  },
+  "archive_lead": "Possible separate media archive or original device. Unconfirmed.",
+  "reference_exports": [
+    "PEIS - IMP_69c96f01-a78c-83e8-8dc6-56418406f6f4.raw.json"
+  ],
+  "context": [
+    {
+      "id": "A006",
+      "message": "d56bcc1f-d97b-440e-b390-40e371ab6906",
+      "location": "mapping/d56bcc1f-d97b-440e-b390-40e371ab6906/message/content/parts/1",
+      "excerpt": "these were the only files the other chat said to create, if any are wrong lets remove them, and if any others need to exist, lets add them now."
+    },
+    {
+      "id": "A005",
+      "message": "b5e863ea-b8c7-455c-a670-15fdf99cb9ec",
+      "location": "mapping/b5e863ea-b8c7-455c-a670-15fdf99cb9ec/message/content/parts/0",
+      "excerpt": "Continue with this full replacement for:\n\n`/home/deck/mnt/xps_peis/src/peis/core/authority.py`\n\n```python\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom enum import Enum\nfrom typing import Any, Mapping\n\n\nclass AuthorityError(ValueEr"
+    },
+    {
+      "id": "A007",
+      "message": "032fbaa5-152d-4dc4-afbd-8ba0c0c8c9c2",
+      "location": "mapping/032fbaa5-152d-4dc4-afbd-8ba0c0c8c9c2/message/content/parts/0",
+      "excerpt": "Yes. A few of those are premature.\n\nFor the **Phase 1 PEIS core foundation**, I would make `src/peis/core/` look like this:\n\n```text\nsrc/peis/core/\n    __init__.py\n    authority.py\n    stop_states.py\n    determinism.py\n    evidence.py\n    validation.py\n```\n\nRe"
+    }
+  ],
+  "completeness": "Reference only. Original attachment bytes not established."
+}
