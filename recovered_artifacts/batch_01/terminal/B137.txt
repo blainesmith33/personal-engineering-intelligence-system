@@ -1,0 +1,4 @@
+(deck@steamdeck xps_peis)$ source ~/.bashrc && \
+peis-run --help
+bash: peis-run: command not found
+(127)(deck@steamdeck xps_peis)$ 

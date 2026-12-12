@@ -1,0 +1,5 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m peis.execution.cli --plan tmp_plan.json --out tmp_out
+ExecutionResultRecord written to: tmp_out/execution_result_record/execution_result_5e08ea382778593a805860f02313f3b175f02ddbe992d8956e545e4a11bcd227.json
+(deck@steamdeck xps_peis)$ 

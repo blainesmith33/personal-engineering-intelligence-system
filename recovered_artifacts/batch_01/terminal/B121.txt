@@ -1,0 +1,37 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m peis.execution.cli --plan tmp_plan.json --out tmp_out
+Traceback (most recent call last):
+  File "/home/deck/mnt/xps_peis/src/peis/execution/executor.py", line 93, in execute_plan_record
+    output = execute_capability(
+        registry=registry,
+    ...<2 lines>...
+        human_authorized=plan_record.human_authorized,
+    )
+  File "/home/deck/mnt/xps_peis/src/peis/execution/registry.py", line 140, in execute_capability
+    capability = registry.get(action_type)
+  File "/home/deck/mnt/xps_peis/src/peis/execution/registry.py", line 91, in get
+    raise ExecutionRegistryError(
+        f"unknown action_type: {action_type}"
+    )
+peis.execution.registry.ExecutionRegistryError: unknown action_type: noop
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 52, in <module>
+    main()
+    ~~~~^^
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 29, in main
+    result = execute_plan_record(
+        registry=registry,
+        plan_record=plan_record,
+    )
+  File "/home/deck/mnt/xps_peis/src/peis/execution/executor.py", line 100, in execute_plan_record
+    raise ExecutionError(
+        f"step execution failed for step_id={step.step_id}: {exc}"
+    ) from exc
+peis.execution.executor.ExecutionError: step execution failed for step_id=step1: unknown action_type: noop
+(1)(deck@steamdeck xps_peis)$ 

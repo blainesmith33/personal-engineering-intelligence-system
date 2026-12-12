@@ -1,0 +1,3 @@
+python -m peis.execution.cli --plan /home/kimberly/peis/examples/next_action_plan.json --out /home/kimberly/peis/examples/next_action_out
+ExecutionResultRecord written to: /home/kimberly/peis/examples/next_action_out/execution_result_record/execution_result_cee78d92c2c2c493461ab3874e0fb6f51fcd3f0be6aa9501cd77b84560c218a7.json
+kimberly@kimberly-XPS-13-9360:~/peis$ 

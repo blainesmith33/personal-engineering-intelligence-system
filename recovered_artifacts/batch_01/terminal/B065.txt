@@ -1,0 +1,28 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q src/peis/tests/test_execution_result_record.py src/peis/tests/test_execution_executor.py
+.....................F.........................                                                              [100%]
+===================================================== FAILURES =====================================================
+_________________________________________ test_output_payload_may_be_none __________________________________________
+
+    def test_output_payload_may_be_none():
+        record = _build_record(
+            step_results=[
+                _step_result(
+                    status="FAILED",
+                    output_payload=None,
+                    error={"error_type": "RuntimeError", "message": "step failed"},
+                )
+            ],
+            execution_status="FAILED",
+            summary=_summary(steps_total=1, steps_succeeded=0, steps_failed=1, steps_skipped=0),
+        )
+    
+>       assert record.step_results[0]["output_payload"] is None
+E       AssertionError: assert {'result': 'ok'} is None
+
+src/peis/tests/test_execution_result_record.py:325: AssertionError
+============================================= short test summary info ==============================================
+FAILED src/peis/tests/test_execution_result_record.py::test_output_payload_may_be_none - AssertionError: assert {'result': 'ok'} is None
+1 failed, 46 passed in 0.27s
+(1)(deck@steamdeck xps_peis)$ 

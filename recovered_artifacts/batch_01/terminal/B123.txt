@@ -1,0 +1,18 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m peis.execution.cli --plan tmp_plan.json --out tmp_out
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 65, in <module>
+    main()
+    ~~~~^^
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 35, in main
+    file_path = persist_execution_result(
+        root=out_root,
+        record=result,
+    )
+  File "/home/deck/mnt/xps_peis/src/peis/execution/persist.py", line 24, in persist_execution_result
+    raise ValueError("record must be an ExecutionResultRecord")
+ValueError: record must be an ExecutionResultRecord
+(1)(deck@steamdeck xps_peis)$ 

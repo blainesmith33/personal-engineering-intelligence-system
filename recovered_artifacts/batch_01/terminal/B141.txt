@@ -1,0 +1,10 @@
+(deck@steamdeck xps_peis)$ peis-run --help
+usage: cli.py [-h] --plan PLAN --out OUT
+
+Execute a PlanRecord and persist results.
+
+options:
+  -h, --help   show this help message and exit
+  --plan PLAN  Path to plan_record.json
+  --out OUT    Output root directory
+(deck@steamdeck xps_peis)$ 

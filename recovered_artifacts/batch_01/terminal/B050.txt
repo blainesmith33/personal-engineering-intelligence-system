@@ -1,0 +1,22 @@
+(127)(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q src/peis/tests/test_execution_result_record.py src/peis/tests/test_execution_executor.py
+
+====================================================== ERRORS ======================================================
+_________________________ ERROR collecting src/peis/tests/test_execution_result_record.py __________________________
+ImportError while importing test module '/home/deck/mnt/xps_peis/src/peis/tests/test_execution_result_record.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/tests/test_execution_result_record.py:5: in <module>
+    from peis.execution.result_record import (
+src/peis/execution/__init__.py:2: in <module>
+    from peis.execution.registry import (
+E   ImportError: cannot import name 'CapabilityRegistryError' from 'peis.execution.registry' (/home/deck/mnt/xps_peis/src/peis/execution/registry.py)
+============================================= short test summary info ==============================================
+ERROR src/peis/tests/test_execution_result_record.py
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 error in 0.26s
+(2)(deck@steamdeck xps_peis)$ 

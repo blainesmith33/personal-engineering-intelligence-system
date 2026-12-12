@@ -1,0 +1,52 @@
+{
+  "artifact_type": "execution_result_record",
+  "authority": {
+    "advisory_note": null,
+    "authority_class": "authoritative",
+    "evidence_role": "decision",
+    "evidence_snapshot_id": "e1",
+    "policy_snapshot_id": "p1",
+    "source_label": "smoke_test"
+  },
+  "decision_record_id": "decision_smoke_test",
+  "determinism": {
+    "advisory_retrieval_set_id": null,
+    "evidence_snapshot_id": "e1",
+    "extractor_binary_hash": "ebh1",
+    "extractor_config_hash": "ech1",
+    "file_hash": "fh1",
+    "model_hash": null,
+    "policy_snapshot_id": "p1",
+    "schema_version": "1.0"
+  },
+  "emitted_by": "cli",
+  "evidence": {
+    "evidence_snapshot_id": "e1",
+    "policy_snapshot_id": "p1"
+  },
+  "execution_result_record_id": "execution_result_e9b8502369b242ed18a06a312359dbe90c61116b992dd30f2beb71ca89a5099e",
+  "execution_status": "SUCCEEDED",
+  "plan_record_id": "plan_smoke_test",
+  "rationale": null,
+  "schema_version": "1.0",
+  "step_results": [
+    {
+      "action_type": "noop",
+      "error": null,
+      "input_payload": {},
+      "output_payload": {
+        "status": "ok"
+      },
+      "status": "SUCCEEDED",
+      "step_id": "step1",
+      "step_index": 0
+    }
+  ],
+  "subject_id": "subject_smoke_test",
+  "summary": {
+    "steps_failed": 0,
+    "steps_skipped": 0,
+    "steps_succeeded": 1,
+    "steps_total": 1
+  }
+}

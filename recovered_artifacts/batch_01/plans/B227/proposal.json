@@ -1,0 +1,15 @@
+{
+"objective": "Improve the PEIS system",
+"steps": [
+{
+"step_id": "01",
+"action_type": "noop",
+"description": "No operation"
+},
+{
+"step_id": "02",
+"action_type": "run_pytest",
+"description": "Run pytest for the PEIS test suite with minimal verbosity"
+}
+]
+}

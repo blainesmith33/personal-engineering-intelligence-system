@@ -1,0 +1,8 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q src/peis/tests/test_execution_result_record.py src/peis/tests/test_executor.py
+
+no tests ran in 0.01s
+ERROR: file or directory not found: src/peis/tests/test_executor.py
+
+(4)(deck@steamdeck xps_peis)$ 

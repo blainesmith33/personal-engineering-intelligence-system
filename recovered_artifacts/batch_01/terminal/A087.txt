@@ -1,0 +1,46 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q
+............................................................F............................................... [100%]
+===================================================== FAILURES =====================================================
+________________________________ test_execute_capability_rejects_non_mapping_result ________________________________
+
+    def test_execute_capability_rejects_non_mapping_result():
+        registry = CapabilityRegistry()
+    
+        def bad_handler(payload):
+            return "not-a-mapping"
+    
+        registry.register(
+            Capability(
+                action_type="bad",
+                handler=bad_handler,
+            )
+        )
+    
+        try:
+>           execute_capability(
+                registry=registry,
+                action_type="bad",
+                payload={"x": 1},
+                human_authorized=False,
+            )
+
+src/peis/tests/test_execution_registry.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/registry.py:151: in execute_capability
+    require_mapping(result, field_name="result")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'not-a-mapping'
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: result must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+============================================= short test summary info ==============================================
+FAILED src/peis/tests/test_execution_registry.py::test_execute_capability_rejects_non_mapping_result - peis.core.validation.ValidationError: result must be a mapping
+1 failed, 107 passed in 0.52s
+(1)(deck@steamdeck xps_peis)$ 

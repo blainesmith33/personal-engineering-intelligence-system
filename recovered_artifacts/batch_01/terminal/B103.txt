@@ -1,0 +1,5 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m peis.execution.cli --help
+/home/deck/mnt/xps_peis/.venv/bin/python: Error while finding module specification for 'peis.execution.cli' (ModuleNotFoundError: No module named 'peis')
+(1)(deck@steamdeck xps_peis)$ 

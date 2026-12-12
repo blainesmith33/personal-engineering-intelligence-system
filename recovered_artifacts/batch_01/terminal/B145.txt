@@ -1,0 +1,3 @@
+(deck@steamdeck xps_peis)$ peis-run --plan examples/smoke_plan.json --out examples/out
+ExecutionResultRecord written to: examples/out/execution_result_record/execution_result_e9b8502369b242ed18a06a312359dbe90c61116b992dd30f2beb71ca89a5099e.json
+(deck@steamdeck xps_peis)$ 

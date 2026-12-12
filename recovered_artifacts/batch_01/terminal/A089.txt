@@ -1,0 +1,6 @@
+(1)(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q
+............................................................................................................ [100%]
+108 passed in 0.36s
+(deck@steamdeck xps_peis)$ 

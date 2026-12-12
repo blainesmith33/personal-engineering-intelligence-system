@@ -1,0 +1,33 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m peis.execution.cli --plan tmp_plan.json --out tmp_out
+Traceback (most recent call last):
+  File "/home/deck/mnt/xps_peis/src/peis/plan_record.py", line 315, in from_dict
+    determinism=DeterminismEnvelope.from_dict(determinism_payload),
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/deck/mnt/xps_peis/src/peis/core/determinism.py", line 79, in from_dict
+    file_hash=_coerce_required_str(data.get("file_hash"), "file_hash"),
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/deck/mnt/xps_peis/src/peis/core/determinism.py", line 258, in _coerce_required_str
+    raise DeterminismError(f"{field_name} must be a non-empty string")
+peis.core.determinism.DeterminismError: file_hash must be a non-empty string
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 52, in <module>
+    main()
+    ~~~~^^
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 25, in main
+    plan_record = _load_plan(plan_path)
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 48, in _load_plan
+    return PlanRecord.from_dict(payload)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/deck/mnt/xps_peis/src/peis/plan_record.py", line 348, in from_dict
+    raise PlanRecordError(
+        f"invalid plan record payload: {exc}"
+    ) from exc
+peis.plan_record.PlanRecordError: invalid plan record payload: file_hash must be a non-empty string
+(1)(deck@steamdeck xps_peis)$ 

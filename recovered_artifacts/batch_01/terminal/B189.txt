@@ -1,0 +1,5 @@
+(.venv) kimberly@kimberly-XPS-13-9360:~/peis$ /home/kimberly/peis/start_peis.sh
+[PEIS] python: /home/kimberly/peis/.venv/bin/python
+[PEIS] version: Python 3.12.3
+[PEIS] cli: ready
+kimberly@kimberly-XPS-13-9360:~/peis$ 

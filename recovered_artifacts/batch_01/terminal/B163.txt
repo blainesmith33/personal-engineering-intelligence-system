@@ -1,0 +1,8 @@
+(1)(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q && \
+python -m peis.execution.cli --help
+bash: .venv/bin/activate: No such file or directory
+(1)(deck@steamdeck xps_peis)$ 
+
+don't we need to ssh into the xps first

@@ -1,0 +1,8 @@
+(.venv) kimberly@kimberly-XPS-13-9360:~/peis$ which python && \
+python -V && \
+ls -l .venv/bin/python .venv/bin/pip 2>/dev/null || true
+/usr/bin/python
+Python 3.12.3
+-rwxr-xr-x 1 kimberly kimberly 245 Mar 29 12:22 .venv/bin/pip
+lrwxrwxrwx 1 kimberly kimberly   7 Mar 29 12:21 .venv/bin/python -> python3
+(.venv) kimberly@kimberly-XPS-13-9360:~/peis$ 

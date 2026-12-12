@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "plan_record_id": "plan_cli_test",
+  "subject_id": "subject_cli_test",
+  "plan_type": "test",
+  "basis_decision_record_id": "decision_cli_test",
+  "basis_stop_state": "RESOLVED",
+  "human_authorized": true,
+  "steps": [
+    {
+      "step_id": "step1",
+      "action_type": "noop",
+      "description": "test step"
+    }
+  ]
+}

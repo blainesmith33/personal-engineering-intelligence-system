@@ -1,0 +1,7 @@
+(deck@steamdeck ~)$ docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}' && \
+echo && \
+curl -s http://192.168.1.253:11434/api/tags
+NAMES        STATUS                   PORTS
+open-webui   Up 2 minutes (healthy)   0.0.0.0:3000->8080/tcp, [::]:3000->8080/tcp
+
+{"models":[{"name":"qwen2.5:3b","model":"qwen2.5:3b","modified_at":"2026-03-26T17:41:49.755812997-07:00","size":1929912432,"digest":"357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b","details":{"parent_model":"","format":"gguf","family":"qwen2","families":["qwen2"],"parameter_size":"3.1B","quantization_level":"Q4_K_M"}}]}(deck@steamdeck ~)$ 

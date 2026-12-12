@@ -1,0 +1,3 @@
+(127)(deck@steamdeck xps_peis)$ pip install pytest
+bash: pip: command not found
+(127)(deck@steamdeck xps_peis)$ 

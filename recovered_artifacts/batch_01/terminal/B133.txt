@@ -1,0 +1,4 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+rm -f tmp_plan.json && \
+rm -rf tmp_out
+(deck@steamdeck xps_peis)$ 

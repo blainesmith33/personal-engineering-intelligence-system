@@ -1,0 +1,13 @@
+then we need to come up with a better way to ensure a clean startup every time without all of this...
+
+(.venv) kimberly@kimberly-XPS-13-9360:~/peis$ readlink -f .venv/bin/python && \
+ls -l .venv/bin/python3 2>/dev/null || true && \
+cat .venv/pyvenv.cfg
+/usr/bin/python3.12
+lrwxrwxrwx 1 kimberly kimberly 16 Mar 29 12:21 .venv/bin/python3 -> /usr/bin/python3
+home = /usr/bin
+include-system-site-packages = false
+version = 3.13.1
+executable = /usr/bin/python3.13
+command = /usr/bin/python3 -m venv /home/deck/mnt/xps_peis/.venv
+(.venv) kimberly@kimberly-XPS-13-9360:~/peis$ 

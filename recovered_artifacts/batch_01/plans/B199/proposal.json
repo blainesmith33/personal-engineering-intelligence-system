@@ -1,0 +1,17 @@
+{
+"objective": "Run PEIS Python test suite",
+"steps": [
+{
+"step_id": "01",
+"action_type": "shell_command",
+"description": "Navigate to the project root directory and install required packages if not already installed",
+"command": "pip install -r requirements.txt"
+},
+{
+"step_id": "02",
+"action_type": "shell_command",
+"description": "Run pytest for the PEIS test suite",
+"command": "pytest"
+}
+]
+}

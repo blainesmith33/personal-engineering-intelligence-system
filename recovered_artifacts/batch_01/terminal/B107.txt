@@ -1,0 +1,2 @@
+(deck@steamdeck xps_peis)$ echo 'export PYTHONPATH=src' >> /home/deck/mnt/xps_peis/.venv/bin/activate
+(deck@steamdeck xps_peis)$ 

@@ -1,0 +1,2 @@
+(deck@steamdeck xps_peis)$ echo 'alias peis-run="cd /home/deck/mnt/xps_peis && source .venv/bin/activate && python -m peis.execution.cli"' >> ~/.bashrc
+(deck@steamdeck xps_peis)$ 

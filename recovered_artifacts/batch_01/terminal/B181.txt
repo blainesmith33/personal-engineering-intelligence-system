@@ -1,0 +1,13 @@
+kimberly@kimberly-XPS-13-9360:~/peis$ cd /home/kimberly/peis && \
+source .venv/bin/activate && \
+which python && \
+python -V && \
+cat .venv/pyvenv.cfg
+/home/kimberly/peis/.venv/bin/python
+Python 3.12.3
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/kimberly/peis/.venv
+(.venv) kimberly@kimberly-XPS-13-9360:~/peis$ 

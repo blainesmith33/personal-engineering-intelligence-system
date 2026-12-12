@@ -1,0 +1,6 @@
+kimberly@kimberly-XPS-13-9360:~$ cd /home/kimberly/peis && \
+source .venv/bin/activate && \
+python -m pytest -q && \
+python -m peis.execution.cli --help
+/usr/bin/python: No module named pytest
+(.venv) kimberly@kimberly-XPS-13-9360:~/peis$ 

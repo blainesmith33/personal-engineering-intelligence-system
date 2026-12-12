@@ -1,0 +1,36 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m peis.execution.cli --plan tmp_plan.json --out tmp_out
+Traceback (most recent call last):
+  File "/home/deck/mnt/xps_peis/src/peis/plan_record.py", line 322, in from_dict
+    summary=require_non_empty_str(
+            ~~~~~~~~~~~~~~~~~~~~~^
+        data.get("summary"),
+        ^^^^^^^^^^^^^^^^^^^^
+        field_name="summary",
+        ^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/home/deck/mnt/xps_peis/src/peis/core/validation.py", line 51, in require_non_empty_str
+    raise ValidationError(f"{field_name} must be a non-empty string")
+peis.core.validation.ValidationError: summary must be a non-empty string
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 52, in <module>
+    main()
+    ~~~~^^
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 25, in main
+    plan_record = _load_plan(plan_path)
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 48, in _load_plan
+    return PlanRecord.from_dict(payload)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/deck/mnt/xps_peis/src/peis/plan_record.py", line 348, in from_dict
+    raise PlanRecordError(
+        f"invalid plan record payload: {exc}"
+    ) from exc
+peis.plan_record.PlanRecordError: invalid plan record payload: summary must be a non-empty string
+(1)(deck@steamdeck xps_peis)$ 

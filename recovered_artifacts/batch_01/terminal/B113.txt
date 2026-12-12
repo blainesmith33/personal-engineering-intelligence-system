@@ -1,0 +1,23 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m peis.execution.cli --plan tmp_plan.json --out tmp_out
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 52, in <module>
+    main()
+    ~~~~^^
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 25, in main
+    plan_record = _load_plan(plan_path)
+  File "/home/deck/mnt/xps_peis/src/peis/execution/cli.py", line 48, in _load_plan
+    return PlanRecord.from_dict(payload)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/deck/mnt/xps_peis/src/peis/plan_record.py", line 270, in from_dict
+    authority_payload = require_mapping(
+        data.get("authority"),
+        field_name="authority",
+    )
+  File "/home/deck/mnt/xps_peis/src/peis/core/validation.py", line 115, in require_mapping
+    raise ValidationError(f"{field_name} must be a mapping")
+peis.core.validation.ValidationError: authority must be a mapping
+(1)(deck@steamdeck xps_peis)$ 

@@ -1,0 +1,17 @@
+{
+"objective": "Run PEIS Python test suite",
+"steps": [
+{
+"step_id": "01",
+"action_type": "shell_command",
+"description": "Activate the virtual environment",
+"command": "source .venv/bin/activate"
+},
+{
+"step_id": "02",
+"action_type": "shell_command",
+"description": "Run pytest for the PEIS test suite with minimal verbosity",
+"command": "python -m pytest -q"
+}
+]
+}

@@ -1,0 +1,10 @@
+{
+"objective": "Run PEIS Python test suite",
+"steps": [
+{
+"step_id": "01",
+"action_type": "run_pytest",
+"description": "Run pytest for the PEIS test suite with minimal verbosity"
+}
+]
+}
