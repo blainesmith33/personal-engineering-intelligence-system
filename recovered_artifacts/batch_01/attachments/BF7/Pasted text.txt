@@ -1,0 +1,116 @@
+(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q src/peis/tests/test_execution_result_record.py src/peis/tests/test_execution_executor.py
+.............FF......F.........................                                                              [100%]
+===================================================== FAILURES =====================================================
+__________________________________________ test_step_results_must_be_list __________________________________________
+
+    def test_step_results_must_be_list():
+        with pytest.raises(ValueError, match="step_results must be a list"):
+>           build_execution_result_record(
+                authority=_authority(),
+                evidence=_evidence(),
+                determinism=_determinism(),
+                plan_record_id="plan_123",
+                decision_record_id="decision_123",
+                subject_id="subject_123",
+                execution_status="SUCCEEDED",
+                step_results={"not": "a list"},  # type: ignore[arg-type]
+                summary=_summary(),
+            )
+
+src/peis/tests/test_execution_result_record.py:249: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/result_record.py:210: in build_execution_result_record
+    normalized_steps = _normalize_step_results(step_results)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+step_results = {'not': 'a list'}
+
+    def _normalize_step_results(
+        step_results: List[Mapping[str, Any]],
+    ) -> List[Mapping[str, Any]]:
+        normalized: List[Mapping[str, Any]] = []
+    
+        for step in step_results:
+>           output_payload = step.get("output_payload")
+                             ^^^^^^^^
+E           AttributeError: 'str' object has no attribute 'get'
+
+src/peis/execution/result_record.py:171: AttributeError
+__________________________________ test_step_result_missing_required_field_raises __________________________________
+
+    def test_step_result_missing_required_field_raises():
+        bad_step = _step_result()
+        del bad_step["action_type"]
+    
+        with pytest.raises(ValueError, match="missing fields"):
+>           _build_record(step_results=[bad_step])
+
+src/peis/tests/test_execution_result_record.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/tests/test_execution_result_record.py:86: in _build_record
+    return build_execution_result_record(
+src/peis/execution/result_record.py:210: in build_execution_result_record
+    normalized_steps = _normalize_step_results(step_results)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+step_results = [{'error': None, 'input_payload': {'arg': 'value'}, 'output_payload': {'result': 'ok'}, 'status': 'SUCCEEDED', ...}]
+
+    def _normalize_step_results(
+        step_results: List[Mapping[str, Any]],
+    ) -> List[Mapping[str, Any]]:
+        normalized: List[Mapping[str, Any]] = []
+    
+        for step in step_results:
+            output_payload = step.get("output_payload")
+    
+            # CRITICAL FIX:
+            # Preserve explicit None exactly as provided
+            if "output_payload" in step and output_payload is None:
+                normalized_output = None
+            else:
+                normalized_output = output_payload
+    
+            normalized.append(
+                {
+                    "step_index": step["step_index"],
+                    "step_id": step["step_id"],
+>                   "action_type": step["action_type"],
+                                   ^^^^^^^^^^^^^^^^^^^
+                    "status": step["status"],
+                    "input_payload": step["input_payload"],
+                    "output_payload": normalized_output,
+                    "error": step["error"],
+                }
+            )
+E           KeyError: 'action_type'
+
+src/peis/execution/result_record.py:184: KeyError
+_________________________________________ test_output_payload_may_be_none __________________________________________
+
+    def test_output_payload_may_be_none():
+        record = _build_record(
+            step_results=[
+                _step_result(
+                    status="FAILED",
+                    output_payload=None,
+                    error={"error_type": "RuntimeError", "message": "step failed"},
+                )
+            ],
+            execution_status="FAILED",
+            summary=_summary(steps_total=1, steps_succeeded=0, steps_failed=1, steps_skipped=0),
+        )
+    
+>       assert record.step_results[0]["output_payload"] is None
+E       AssertionError: assert {'result': 'ok'} is None
+
+src/peis/tests/test_execution_result_record.py:325: AssertionError
+============================================= short test summary info ==============================================
+FAILED src/peis/tests/test_execution_result_record.py::test_step_results_must_be_list - AttributeError: 'str' object has no attribute 'get'
+FAILED src/peis/tests/test_execution_result_record.py::test_step_result_missing_required_field_raises - KeyError: 'action_type'
+FAILED src/peis/tests/test_execution_result_record.py::test_output_payload_may_be_none - AssertionError: assert {'result': 'ok'} is None
+3 failed, 44 passed in 0.26s
+(1)(deck@steamdeck xps_peis)$ 

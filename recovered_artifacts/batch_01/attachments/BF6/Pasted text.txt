@@ -1,0 +1,738 @@
+(2)(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q src/peis/tests/test_execution_result_record.py src/peis/tests/test_execution_executor.py
+.....................F.............FFF..FFFFFFF                                                              [100%]
+===================================================== FAILURES =====================================================
+_________________________________________ test_output_payload_may_be_none __________________________________________
+
+    def test_output_payload_may_be_none():
+        record = _build_record(
+            step_results=[
+                _step_result(
+                    status="FAILED",
+                    output_payload=None,
+                    error={"error_type": "RuntimeError", "message": "step failed"},
+                )
+            ],
+            execution_status="FAILED",
+            summary=_summary(steps_total=1, steps_succeeded=0, steps_failed=1, steps_skipped=0),
+        )
+    
+>       assert record.step_results[0]["output_payload"] is None
+E       AssertionError: assert {'result': 'ok'} is None
+
+src/peis/tests/test_execution_result_record.py:325: AssertionError
+____________________________________ test_execute_plan_record_noop_plan_success ____________________________________
+
+    def test_execute_plan_record_noop_plan_success():
+        registry = build_default_registry()
+        plan_record = _make_plan_record(steps=())
+    
+>       result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+
+src/peis/tests/test_execution_executor.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+________________________________ test_execute_plan_record_single_noop_step_success _________________________________
+
+    def test_execute_plan_record_single_noop_step_success():
+        registry = build_default_registry()
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="noop",
+            description="do nothing",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+>       result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+
+src/peis/tests/test_execution_executor.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+_________________________________ test_execute_plan_record_multiple_steps_success __________________________________
+
+    def test_execute_plan_record_multiple_steps_success():
+        registry = build_default_registry()
+    
+        steps = (
+            PlanStep(
+                step_id="step1",
+                action_type="noop",
+                description="first",
+            ),
+            PlanStep(
+                step_id="step2",
+                action_type="noop",
+                description="second",
+            ),
+        )
+        plan_record = _make_plan_record(steps=steps)
+    
+>       result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+
+src/peis/tests/test_execution_executor.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+_______________________________ test_execute_plan_record_rejects_unknown_action_type _______________________________
+
+    def test_execute_plan_record_rejects_unknown_action_type():
+        registry = build_default_registry()
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="missing_action",
+            description="unknown",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+        try:
+>           execute_plan_record(
+                registry=registry,
+                plan_record=plan_record,
+            )
+
+src/peis/tests/test_execution_executor.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+___________________________ test_execute_plan_record_rejects_registry_execution_failure ____________________________
+
+    def test_execute_plan_record_rejects_registry_execution_failure():
+        registry = CapabilityRegistry()
+    
+        def failing_handler(payload):
+            raise RuntimeError("boom")
+    
+        registry.register(
+            Capability(
+                action_type="explode",
+                handler=failing_handler,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="explode",
+            description="explode",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+        try:
+>           execute_plan_record(
+                registry=registry,
+                plan_record=plan_record,
+            )
+
+src/peis/tests/test_execution_executor.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+_________________________ test_execute_plan_record_enforces_capability_human_authorization _________________________
+
+    def test_execute_plan_record_enforces_capability_human_authorization():
+        registry = CapabilityRegistry()
+    
+        def ok_handler(payload):
+            return {"status": "ok"}
+    
+        registry.register(
+            Capability(
+                action_type="sensitive",
+                handler=ok_handler,
+                requires_human_authorization=True,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="sensitive",
+            description="sensitive action",
+        )
+        plan_record = _make_plan_record(
+            steps=(step,),
+            human_authorized=False,
+        )
+    
+        try:
+>           execute_plan_record(
+                registry=registry,
+                plan_record=plan_record,
+            )
+
+src/peis/tests/test_execution_executor.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+__________________________ test_execute_plan_record_allows_capability_human_authorization __________________________
+
+    def test_execute_plan_record_allows_capability_human_authorization():
+        registry = CapabilityRegistry()
+    
+        def ok_handler(payload):
+            return {"status": "ok", "seen": payload["step_id"]}
+    
+        registry.register(
+            Capability(
+                action_type="sensitive",
+                handler=ok_handler,
+                requires_human_authorization=True,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="sensitive",
+            description="sensitive action",
+            requires_human_authorization=True,
+        )
+        plan_record = _make_plan_record(
+            steps=(step,),
+            human_authorized=True,
+        )
+    
+>       result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+
+src/peis/tests/test_execution_executor.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+____________________________ test_execute_plan_record_includes_expected_payload_fields _____________________________
+
+    def test_execute_plan_record_includes_expected_payload_fields():
+        captured = {}
+    
+        def capture_handler(payload):
+            captured.update(payload)
+            return {"status": "ok"}
+    
+        registry = CapabilityRegistry()
+        registry.register(
+            Capability(
+                action_type="capture",
+                handler=capture_handler,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="capture",
+            description="capture payload",
+            metadata={"x": 1},
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+>       result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+
+src/peis/tests/test_execution_executor.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+_______________________ test_step_execution_result_defaults_status_to_completed_when_missing _______________________
+
+    def test_step_execution_result_defaults_status_to_completed_when_missing():
+        registry = CapabilityRegistry()
+    
+        def no_status_handler(payload):
+            return {"value": 123}
+    
+        registry.register(
+            Capability(
+                action_type="nostatus",
+                handler=no_status_handler,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="nostatus",
+            description="no status",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+>       result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+
+src/peis/tests/test_execution_executor.py:336: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+_____________________________________ test_plan_execution_result_to_dict_shape _____________________________________
+
+    def test_plan_execution_result_to_dict_shape():
+        registry = build_default_registry()
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="noop",
+            description="serialize",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+>       result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+
+src/peis/tests/test_execution_executor.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/peis/execution/executor.py:39: in execute_plan_record
+    authority = _extract_required_mapping(plan_record, "authority")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/peis/execution/executor.py:161: in _extract_required_mapping
+    require_mapping(value, field_name=field_name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = AuthorityBinding(authority_class=<AuthorityClass.AUTHORITATIVE: 'authoritative'>, evidence_role=<EvidenceRole.DECISION: 'decision'>, evidence_snapshot_id='e1', policy_snapshot_id='p1', source_label='test', advisory_note=None)
+
+    def require_mapping(value: Any, *, field_name: str) -> Mapping[str, Any]:
+        if not isinstance(value, Mapping):
+>           raise ValidationError(f"{field_name} must be a mapping")
+E           peis.core.validation.ValidationError: authority must be a mapping
+
+src/peis/core/validation.py:115: ValidationError
+============================================= short test summary info ==============================================
+FAILED src/peis/tests/test_execution_result_record.py::test_output_payload_may_be_none - AssertionError: assert {'result': 'ok'} is None
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_noop_plan_success - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_single_noop_step_success - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_multiple_steps_success - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_rejects_unknown_action_type - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_rejects_registry_execution_failure - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_enforces_capability_human_authorization - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_allows_capability_human_authorization - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_includes_expected_payload_fields - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_step_execution_result_defaults_status_to_completed_when_missing - peis.core.validation.ValidationError: authority must be a mapping
+FAILED src/peis/tests/test_execution_executor.py::test_plan_execution_result_to_dict_shape - peis.core.validation.ValidationError: authority must be a mapping
+11 failed, 36 passed in 0.45s
+(1)(deck@steamdeck xps_peis)$ ^[[200~cd /home/deck/mnt/xps_peis && \
+> source .venv/bin/activate && \
+> python -m pytest -q src/peis/tests/test_execution_result_record.py src/peis/tests/test_execution_executor.py~
+bash: $'\E[200~cd': command not found
+(127)(deck@steamdeck xps_peis)$ cd /home/deck/mnt/xps_peis && \
+source .venv/bin/activate && \
+python -m pytest -q src/peis/tests/test_execution_result_record.py src/peis/tests/test_execution_executor.py
+.....................F.............FFF..FFFF.FF                                                              [100%]
+===================================================== FAILURES =====================================================
+_________________________________________ test_output_payload_may_be_none __________________________________________
+
+    def test_output_payload_may_be_none():
+        record = _build_record(
+            step_results=[
+                _step_result(
+                    status="FAILED",
+                    output_payload=None,
+                    error={"error_type": "RuntimeError", "message": "step failed"},
+                )
+            ],
+            execution_status="FAILED",
+            summary=_summary(steps_total=1, steps_succeeded=0, steps_failed=1, steps_skipped=0),
+        )
+    
+>       assert record.step_results[0]["output_payload"] is None
+E       AssertionError: assert {'result': 'ok'} is None
+
+src/peis/tests/test_execution_result_record.py:325: AssertionError
+____________________________________ test_execute_plan_record_noop_plan_success ____________________________________
+
+    def test_execute_plan_record_noop_plan_success():
+        registry = build_default_registry()
+        plan_record = _make_plan_record(steps=())
+    
+        result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+    
+        assert result.plan_record_id == "p1"
+        assert result.subject_id == "s1"
+>       assert result.executed is True
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'ExecutionResultRecord' object has no attribute 'executed'
+
+src/peis/tests/test_execution_executor.py:72: AttributeError
+________________________________ test_execute_plan_record_single_noop_step_success _________________________________
+
+    def test_execute_plan_record_single_noop_step_success():
+        registry = build_default_registry()
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="noop",
+            description="do nothing",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+        result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+    
+>       assert result.executed is True
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'ExecutionResultRecord' object has no attribute 'executed'
+
+src/peis/tests/test_execution_executor.py:92: AttributeError
+_________________________________ test_execute_plan_record_multiple_steps_success __________________________________
+
+    def test_execute_plan_record_multiple_steps_success():
+        registry = build_default_registry()
+    
+        steps = (
+            PlanStep(
+                step_id="step1",
+                action_type="noop",
+                description="first",
+            ),
+            PlanStep(
+                step_id="step2",
+                action_type="noop",
+                description="second",
+            ),
+        )
+        plan_record = _make_plan_record(steps=steps)
+    
+        result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+    
+        assert len(result.step_results) == 2
+>       assert result.step_results[0].step_id == "step1"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'dict' object has no attribute 'step_id'
+
+src/peis/tests/test_execution_executor.py:126: AttributeError
+_______________________________ test_execute_plan_record_rejects_unknown_action_type _______________________________
+
+    def test_execute_plan_record_rejects_unknown_action_type():
+        registry = build_default_registry()
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="missing_action",
+            description="unknown",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+        try:
+            execute_plan_record(
+                registry=registry,
+                plan_record=plan_record,
+            )
+>           assert False
+E           assert False
+
+src/peis/tests/test_execution_executor.py:171: AssertionError
+___________________________ test_execute_plan_record_rejects_registry_execution_failure ____________________________
+
+    def test_execute_plan_record_rejects_registry_execution_failure():
+        registry = CapabilityRegistry()
+    
+        def failing_handler(payload):
+            raise RuntimeError("boom")
+    
+        registry.register(
+            Capability(
+                action_type="explode",
+                handler=failing_handler,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="explode",
+            description="explode",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+        try:
+            execute_plan_record(
+                registry=registry,
+                plan_record=plan_record,
+            )
+>           assert False
+E           assert False
+
+src/peis/tests/test_execution_executor.py:201: AssertionError
+_________________________ test_execute_plan_record_enforces_capability_human_authorization _________________________
+
+    def test_execute_plan_record_enforces_capability_human_authorization():
+        registry = CapabilityRegistry()
+    
+        def ok_handler(payload):
+            return {"status": "ok"}
+    
+        registry.register(
+            Capability(
+                action_type="sensitive",
+                handler=ok_handler,
+                requires_human_authorization=True,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="sensitive",
+            description="sensitive action",
+        )
+        plan_record = _make_plan_record(
+            steps=(step,),
+            human_authorized=False,
+        )
+    
+        try:
+            execute_plan_record(
+                registry=registry,
+                plan_record=plan_record,
+            )
+>           assert False
+E           assert False
+
+src/peis/tests/test_execution_executor.py:235: AssertionError
+__________________________ test_execute_plan_record_allows_capability_human_authorization __________________________
+
+    def test_execute_plan_record_allows_capability_human_authorization():
+        registry = CapabilityRegistry()
+    
+        def ok_handler(payload):
+            return {"status": "ok", "seen": payload["step_id"]}
+    
+        registry.register(
+            Capability(
+                action_type="sensitive",
+                handler=ok_handler,
+                requires_human_authorization=True,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="sensitive",
+            description="sensitive action",
+            requires_human_authorization=True,
+        )
+        plan_record = _make_plan_record(
+            steps=(step,),
+            human_authorized=True,
+        )
+    
+        result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+    
+        assert len(result.step_results) == 1
+>       assert result.step_results[0].status == "ok"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'dict' object has no attribute 'status'
+
+src/peis/tests/test_execution_executor.py:271: AttributeError
+_______________________ test_step_execution_result_defaults_status_to_completed_when_missing _______________________
+
+    def test_step_execution_result_defaults_status_to_completed_when_missing():
+        registry = CapabilityRegistry()
+    
+        def no_status_handler(payload):
+            return {"value": 123}
+    
+        registry.register(
+            Capability(
+                action_type="nostatus",
+                handler=no_status_handler,
+            )
+        )
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="nostatus",
+            description="no status",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+        result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+    
+        assert len(result.step_results) == 1
+>       assert result.step_results[0].status == "completed"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'dict' object has no attribute 'status'
+
+src/peis/tests/test_execution_executor.py:342: AttributeError
+_____________________________________ test_plan_execution_result_to_dict_shape _____________________________________
+
+    def test_plan_execution_result_to_dict_shape():
+        registry = build_default_registry()
+    
+        step = PlanStep(
+            step_id="step1",
+            action_type="noop",
+            description="serialize",
+        )
+        plan_record = _make_plan_record(steps=(step,))
+    
+        result = execute_plan_record(
+            registry=registry,
+            plan_record=plan_record,
+        )
+    
+        payload = result.to_dict()
+    
+        assert payload["plan_record_id"] == "p1"
+        assert payload["subject_id"] == "s1"
+>       assert payload["executed"] is True
+               ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'executed'
+
+src/peis/tests/test_execution_executor.py:365: KeyError
+============================================= short test summary info ==============================================
+FAILED src/peis/tests/test_execution_result_record.py::test_output_payload_may_be_none - AssertionError: assert {'result': 'ok'} is None
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_noop_plan_success - AttributeError: 'ExecutionResultRecord' object has no attribute 'executed'
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_single_noop_step_success - AttributeError: 'ExecutionResultRecord' object has no attribute 'executed'
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_multiple_steps_success - AttributeError: 'dict' object has no attribute 'step_id'
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_rejects_unknown_action_type - assert False
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_rejects_registry_execution_failure - assert False
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_enforces_capability_human_authorization - assert False
+FAILED src/peis/tests/test_execution_executor.py::test_execute_plan_record_allows_capability_human_authorization - AttributeError: 'dict' object has no attribute 'status'
+FAILED src/peis/tests/test_execution_executor.py::test_step_execution_result_defaults_status_to_completed_when_missing - AttributeError: 'dict' object has no attribute 'status'
+FAILED src/peis/tests/test_execution_executor.py::test_plan_execution_result_to_dict_shape - KeyError: 'executed'
+10 failed, 37 passed in 0.35s
+(1)(deck@steamdeck xps_peis)$ 

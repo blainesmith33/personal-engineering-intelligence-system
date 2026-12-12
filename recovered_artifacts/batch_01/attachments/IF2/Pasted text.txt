@@ -1,0 +1,181 @@
+My assessment of the 12 items
+1. Registry / Identity Authority Boundary
+
+This is the most important one, and the safest answer is A — Strict Promotion Only.
+
+Reason: the identity transcript is very explicit that project existence and count must come from authoritative structure first, with RAG only as supporting evidence. It repeatedly rejects retrieval-first identity creation.
+
+So the lock should be:
+
+No subsystem directly emits GA0 from raw corpus interpretation alone.
+Identity candidates may be produced during ingest or extraction, but they must enter as GA7/GA6 and only become GA0 through validation/promotion.
+
+That is the cleanest way to avoid replaying the “6137 projects” failure.
+
+2. “VALIDATED” — formal authority class or not
+
+This is still a real ambiguity.
+
+My recommendation: VALIDATED should be a persisted transition artifact/state, but not a new top-level authority class.
+
+Reason: the Pipeline 1 design strongly favors explicit lineage, strict validation, no silent mutation, and new versioned objects for meaningful state changes.
+So the clean model is:
+
+GA7 / GA6 = authority classes
+VALIDATED = lifecycle state represented by a persisted validation/promotion artifact
+GA0 / GA1 / GA2 = promotion targets
+
+That gives you auditability without bloating the global authority class vocabulary.
+
+3. Evidence snapshot granularity
+
+Still open.
+
+My recommendation: hybrid, with:
+
+per-run evidence snapshot as canonical default
+optional subordinate stage snapshots when a stage produces materially distinct evidence
+decisions reference the canonical run snapshot plus any stage-specific supplements
+
+That fits the existing evidence philosophy: explicit snapshots, comparison across runs, and deterministic decision binding.
+
+4. Query routing — hard enforcement vs soft guidance
+
+This should be hard enforcement, not ranking bias.
+
+Reason: the identity transcript already says identity queries must use authoritative structure first, and the Pipeline 1 design treats routing and validation as policy-bearing behavior, not mere ranking preference.
+
+So:
+
+disallowed sources/surfaces are not eligible
+this is not just a scoring preference
+5. Retrieval surface partitioning — physical vs logical
+
+This one is already substantially answered in the Pipeline 1 transcript.
+
+The correct lock is:
+
+Logical partitions are authoritative. Physical layout is an implementation choice.
+
+The transcript says this almost directly: logical partition is the governed domain; physical index is backend/storage choice, and one may map to many or vice versa if behavioral isolation is preserved.
+
+6. Writer output storage location
+
+Still open.
+
+My recommendation:
+
+Persist Writer outputs
+but not in the registry proper
+use a separate writer/proposal artifact store
+promotion artifacts can later reference these records
+
+Reason: the Writer is explicitly GA6/GA7 only, so co-locating it with canonical GA0 records risks boundary leakage. This also aligns with the promotion doctrine and generated-artifact separation in Pipeline 1.
+
+7. Multi-agent turn control
+
+Still open.
+
+This absolutely needs to be locked before Phase 10. The transcripts already establish the intended role sequence and that the environment is a distinct subsystem, not yet implemented.
+
+You still need to define:
+
+max turns per agent
+exact stop condition enforcement
+disagreement handling
+timeout / no-response behavior
+8. Hardware Optimization boundary vs EEO
+
+Still open in detail, even though the broad split is already established.
+
+The earlier design direction clearly distinguishes:
+
+software-side execution optimization
+platform/hardware/system recommendation/execution boundaries
+
+What still needs locking is the action map for edge cases like CUDA env vars, thread counts, NUMA pinning, disk I/O tuning.
+
+My recommendation:
+
+EEO owns workload/runtime-local execution knobs
+Hardware/Platform owns host-level/system-level/platform-state knobs
+
+So tentatively:
+
+CUDA env vars: depends, but usually EEO if per-run runtime behavior
+thread counts: usually EEO if workload/runtime-local
+NUMA pinning: likely Hardware/Platform if host scheduling policy
+disk I/O tuning: likely Hardware/Platform if OS/device-level
+
+This one should be locked explicitly.
+
+9. Relationship object creation authority
+
+Partially answered, but still worth tightening.
+
+The identity transcript already defines explicit relation types and says some relations are authoritative while others are derived and non-authoritative by themselves.
+
+My recommendation:
+
+Pipeline 1 may create GA5 supporting links
+Writer may create GA6 inferred links
+canonical persisted authoritative links require promotion/validation
+
+That is consistent with the authority model and the relation model already present in the transcripts.
+
+10. Failure handling after HALT
+
+Still open.
+
+I did not find a locked behavior for HALT_CONFLICT / HALT_STRUCTURAL in the uploaded files. So this needs a new lock.
+
+My recommendation:
+
+HALT_CONFLICT → hard stop, emit conflict artifact, require human resolution
+HALT_STRUCTURAL → hard stop, emit structural failure artifact, no partial continuation
+restricted-mode continuation should be allowed only for clearly non-authoritative exploratory paths, not core identity/policy flows
+11. Versioning scope
+
+Still open at cross-system level.
+
+The Pipeline 1 transcript is strong on versioning objects when schema/policy/model changes happen, but it does not fully settle whether versioning doctrine is object-only, subsystem-level, or whole-system.
+
+My recommendation:
+
+versioning exists at all three levels
+object version
+subsystem design/schema version
+whole-system release version
+12. Determinism envelope completeness
+
+Still open.
+
+The transcript clearly says policy IDs, versions, content hashes, embedding-model changes, and no in-place mutation are required, but it does not fully pin down exact binding formats for model hash, embedding version identity, or retrieval set IDs.
+
+That should be closed before implementation.
+
+Bottom line
+
+This is how I would classify your 12 items:
+
+Already mostly answered
+
+1 → answer should be A
+4 → hard enforcement
+5 → logical partitions authoritative, physical layout flexible
+9 → pipeline/writer may propose lower-authority links; promotion required for authoritative persistence
+
+Still real gaps
+
+2, 3, 6, 7, 8, 10, 11, 12
+Recommended order
+
+Start with:
+
+1 — Identity Authority Boundary
+
+And the lock should be:
+
+Strict Promotion Only. No direct GA0 creation from Pipeline 1, Writer, or retrieval.
+
+That is the correct first move.
