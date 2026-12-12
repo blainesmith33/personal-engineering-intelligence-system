@@ -431,3 +431,73 @@ The principal PEIS design and implementation records include:
 
 `Browser Copy Workaround` records the separate Chat Archive Extractor effort. That extractor is a neighboring project, not a PEIS subsystem; its conversation is retained here only as part of the historical archive.
 
+---
+
+## Current architecture assessment and historical recovery status — 2026-12-11
+
+This section records the latest repository-level assessment and keeps the state of the published GitHub branch distinct from recovery work performed in a separate local Codex workspace.
+
+### What PEIS is
+
+PEIS is best understood as a **governed personal engineering operating environment**. It is not simply a chatbot, a coding agent, a project tracker, or a model router. Its purpose is to connect human objectives and accumulated engineering knowledge to traceable decisions, validated plans, bounded execution, recorded outcomes, and reusable experience.
+
+The governing separation is:
+
+- **Human:** owns objectives, priorities, policy, approval, and final authority.
+- **AI models:** interpret context, retrieve information, reason, propose plans, and offer bounded corrections.
+- **Deterministic PEIS software:** enforces schemas, authority and evidence bindings, stop states, capability restrictions, and execution contracts.
+- **External knowledge and conversation systems:** may provide continuity and retrieval, but retrieved content does not become authoritative merely because it was found.
+
+The central value is not autonomous action. It is reliable continuity and governance across the full engineering lifecycle: what was intended, what evidence was used, what was decided, what was authorized, what was executed, and what resulted.
+
+### Architectural vision versus implemented system
+
+The intended PEIS environment is broader than the current operational core. The architecture describes a lifecycle spanning continuity, retrieval, reasoning, planning, validation, human authorization, bounded execution, evaluation, and learning. The repository currently contains meaningful implementations of several individual stages, but they are not yet one verified end-to-end workflow.
+
+In particular:
+
+- The typed deterministic record/orchestration path is distinct from the model-assisted planning path.
+- The PlanRecord execution CLI begins with an existing serialized plan; it is not yet proven to consume the output of the model-assisted planner.
+- The FastAPI gateway and its local Ollama/OpenAI provider adapters are a separate orchestration surface; the gateway does not currently invoke the canonical planning runtime and governed execution path.
+- The intended shared Open WebUI multi-model interaction, including visible human direction and hand-back, is not established by the presence of the gateway.
+- The broader memory, conversation continuity, corpus ingestion, and retrieval infrastructure is deliberately outside PEIS's ownership boundary and remains an integration concern.
+
+These distinctions are architectural, not merely naming preferences. A working gateway, a passing record test, or a successful CLI execution is not evidence that the complete PEIS environment is integrated.
+
+### Key implementation caveats carried forward
+
+The current source review identifies the following material limitations:
+
+1. `src/peis/planning/contracts.py` calls `_register_default_capabilities(registry)`, while the implementation in `src/peis/execution/cli.py` requires a `repo_root` keyword argument. The planning capability-validation path therefore has an integration defect and must not be described as verified operational.
+2. The planning retrieval implementation uses deterministic keyword-overlap ranking. It is a basic retrieval foundation, not the fully governed, typed, session-bound retrieval architecture specified in the design documents.
+3. A dedicated immutable capability-inventory snapshot lifecycle is not complete.
+4. `StopDecision` and the shared `StopState` algebra exist, but a separate persisted `StopArtifact` lifecycle is absent.
+5. Separate persisted `ApprovalRecord` and `ExecutionConfigRecord` lifecycles are not implemented.
+6. Direct test modules for the planning package and runtime gateway are absent from the current test tree.
+7. Runtime dependency declarations and portable launch configuration remain incomplete; existing launch scripts contain machine-specific paths or SSH assumptions.
+
+The repository history records a strongest verified checkpoint of 149/149 automated tests passing. This is historical evidence only. Tests were not rerun for this assessment, and that checkpoint does not prove the unintegrated planning, gateway, or complete multi-model environment works.
+
+### Historical artifact recovery and provenance
+
+Historical recovery is a separate preservation effort intended to recover original artifacts rather than silently recreate or modernize them. Its scope includes documents, alternate versions, prompts, decisions, implementation evidence, and ideas that were discussed but never implemented. Recovered material must retain provenance and must distinguish:
+
+- an artifact that demonstrably existed;
+- a decision that was made and implemented;
+- a decision that was made but not implemented;
+- an optional or exploratory idea that was never adopted;
+- a proposal, rejected approach, superseded version, or unresolved question;
+- a gap where the historical evidence is incomplete.
+
+Recovered historical material is evidence about the design and development process. It does not automatically become current policy, a binding architecture decision, or an implementation requirement.
+
+**Published-branch boundary:** This assessment was made against GitHub `main` at commit `2a08f763a7e962983ed9700f7da94fc9fcdf67ce`. At that revision the repository tree contains 190 tracked files, including 26 files under `extracted_chats/`, 20 under `docs/`, and 45 under `recovered_artifacts/`. Additional recovery work has been conducted in a separate local Codex working tree, but that work is not present in the visible GitHub `main` branch reviewed here. Do not treat locally reported recovery commits or files as published, synchronized, or independently verified until they are available in the repository and audited.
+
+The historical archive and recovered artifacts preserve provenance; they do not replace source-code inspection, tests, or explicit governance decisions. The recovery inventory should remain open until all identified conversations and artifacts have been reconciled.
+
+### Assessment conclusion
+
+PEIS has a substantial and coherent governance architecture, implemented core record and control-plane foundations, a capability-bound execution path, a separate model-assisted planning subsystem, and a separate model gateway prototype. Its defining purpose is to make AI-assisted engineering work traceable, governable, and continuous while preserving human authority.
+
+It is **not yet an integrated personal engineering environment**. The next meaningful milestone is not simply adding more agents or capabilities; it is completing and testing the explicit contracts that connect continuity and retrieval, model-assisted planning, canonical PlanRecords, authorization, bounded execution, and persisted outcomes.
+
