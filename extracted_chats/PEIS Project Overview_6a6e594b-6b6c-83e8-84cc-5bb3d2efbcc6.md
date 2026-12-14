@@ -1,34 +1,15 @@
 # PEIS Project Overview
 
 - Conversation ID: `6a6e594b-6b6c-83e8-84cc-5bb3d2efbcc6`
-- Exported: 2026-08-25T19:41:46.902Z
+- Exported: 2026-12-14T23:04:50.931Z
 - Scope: human-visible user/assistant messages on the active conversation branch
+- Raw source: matching .raw.json archive containing the complete ChatGPT conversation endpoint response
 
 ---
 
 ## User
 
 please scan this projects chats ONLY and please provide me with a detailed description of what this project is, what it does, and how far along it is
-
-## Assistant
-
-I’m using the Personal Context skill because you’re asking me to reconstruct this project specifically from its existing chats. I’ll keep the analysis confined to this project’s conversation history and separate confirmed work from ideas that were only discussed.
-
-## Assistant
-
-bash -lc /bin/bash -lc "sed -n '1,240p' /root/.codex/skills/oai/personal-context/SKILL.md"
-
-## Assistant
-
-{"path":"/connector_openai_personal_context/implicit_link::connector_openai_personal_context/search","args":{"query":"The user is asking for a detailed description of the current ChatGPT Project, identified in the active project context as \u201cPEIS - Personal Engineering Intelligence System\u201d: what the project is, what it does, its intended architecture/workflows/capabilities, and how far along it is. Search ONLY chats belonging to this PEIS project. Do not use chats from any other ChatGPT Project, general memories, or unrelated work. Recover confirmed decisions, designed components, implemented artifacts, tests or validations, unresolved questions, and planned next steps. Clearly distinguish what was actually built or verified from what was only proposed or discussed."}}
-
-## Assistant
-
-The project history shows that PEIS went through an important refinement: it began as a broad personal intelligence environment, but later conversations tightened its authoritative role into a deterministic engineering control plane. I’m tracing that evolution now so the final description does not accidentally present an older concept as the current design—or confuse completed design work with working software.
-
-## Assistant
-
-{"path":"/connector_openai_personal_context/implicit_link::connector_openai_personal_context/search","args":{"query":"Search ONLY chats inside the current ChatGPT Project \u201cPEIS - Personal Engineering Intelligence System.\u201d Reconstruct the chronological evolution of PEIS from its earliest stated purpose through its latest canonical definition. Include renamed/reframed concepts, decisions that superseded older ideas, scope boundaries, and phases or milestones. Exclude all other projects and unrelated memories."}}
 
 ## Assistant
 
@@ -557,36 +538,6 @@ PEIS is an exploration of how disciplined execution can remain effective in an i
 
 
 this is the old README.md, please provide me with an updated readme that is accurate
-
-## Assistant
-
-I’m using the Library skill because this is a reusable repository file. I’ll replace the older high-level lifecycle description with one that accurately distinguishes PEIS’s full vision, its governed operational core, what is already implemented, and what remains incomplete.
-
-## Assistant
-
-bash -lc /bin/bash -lc "sed -n '1,240p' /root/.codex/plugins/cache/openai-curated-remote/openai-library/0.1.41/skills/library/SKILL.md"
-
-## Assistant
-
-The key correction is architectural: PEIS is not merely a task-management lifecycle, and it is not merely an AI governance layer. It is the broader personal engineering environment; the deterministic governance and execution control plane is the implemented core that makes that larger environment trustworthy. I’m making that distinction explicit and keeping the maturity claims precise.
-
-## Assistant
-
-bash -lc apply_patch
-
-## Assistant
-
-The README is now structured as a repository document rather than a conceptual essay. It leads with the accurate maturity level, explains the authority model and artifact chain, documents the implemented vertical slice, and clearly labels specified-but-incomplete areas so it does not overstate progress. I’m saving the finished file now.
-
-## Assistant
-
-{"path":"/connector_openai_library/implicit_link::connector_openai_library/create_library_file","args":{"file":"/workspace/scratch/f987328de89b/README.md"}}
-
-## Assistant
-
-bash -lc /bin/bash -lc "python3 /root/.codex/plugins/cache/openai-curated-remote/openai-library/0.1.41/skills/library/scripts/library_file_transfer.py apply-xattrs /workspace/scratch/f987328de89b/README.md libfile_48c44beaccb4819184dc40f79d5017ac <<'JSON'
-[{\"name\":\"user.library-file-version\",\"value\":\"0\"}]
-JSON"
 
 ## Assistant
 

@@ -1,8 +1,9 @@
 # PEIS Implementation Questions
 
 - Conversation ID: `69dc32c7-52b4-83e8-a9aa-04ba78538c79`
-- Exported: 2026-08-25T19:45:06.560Z
+- Exported: 2026-12-14T23:04:10.169Z
 - Scope: human-visible user/assistant messages on the active conversation branch
+- Raw source: matching .raw.json archive containing the complete ChatGPT conversation endpoint response
 
 ---
 

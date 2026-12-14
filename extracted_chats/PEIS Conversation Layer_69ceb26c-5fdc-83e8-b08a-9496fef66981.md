@@ -1,8 +1,9 @@
 # PEIS Conversation Layer
 
 - Conversation ID: `69ceb26c-5fdc-83e8-b08a-9496fef66981`
-- Exported: 2026-08-25T19:43:54.673Z
+- Exported: 2026-12-14T23:04:34.104Z
 - Scope: human-visible user/assistant messages on the active conversation branch
+- Raw source: matching .raw.json archive containing the complete ChatGPT conversation endpoint response
 
 ---
 
@@ -447,10 +448,6 @@ When this is wired and tested, send `.` and we move to **Step 2 — Constrain Lo
 ## User
 
 I'M REALLY FUCKING TIRED OF SAYING THIS. I DONT FUCKING DO FUCKING EDITS TO FUCKING FILES BECAUSE THERE IS TOO MUCH ROOM FOR FUCKING ERROR. GIVE ME FULL FUCKING REPLACEMENTS ONLY PLEASE
-
-## Assistant
-
-{"search_query":[{"q":"OpenAI API Python SDK Responses API official docs","domains":["platform.openai.com"]}],"response_length":"short"}
 
 ## Assistant
 

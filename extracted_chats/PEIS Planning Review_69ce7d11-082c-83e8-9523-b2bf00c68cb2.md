@@ -1,8 +1,9 @@
 # PEIS Planning Review
 
 - Conversation ID: `69ce7d11-082c-83e8-9523-b2bf00c68cb2`
-- Exported: 2026-08-25T19:44:11.886Z
+- Exported: 2026-12-14T23:04:28.646Z
 - Scope: human-visible user/assistant messages on the active conversation branch
+- Raw source: matching .raw.json archive containing the complete ChatGPT conversation endpoint response
 
 ---
 

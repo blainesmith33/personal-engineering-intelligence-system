@@ -1,8 +1,9 @@
 # PEIS hand-off details
 
 - Conversation ID: `69dc4be2-2230-83e8-b497-873541f7a54e`
-- Exported: 2026-08-25T19:44:49.759Z
+- Exported: 2026-12-14T23:04:14.908Z
 - Scope: human-visible user/assistant messages on the active conversation branch
+- Raw source: matching .raw.json archive containing the complete ChatGPT conversation endpoint response
 
 ---
 
@@ -3832,10 +3833,6 @@ Paste nothing else. I already have the target and the current logic shape. On yo
 
 ## Assistant
 
-{"name":"peis_execution_cli_py_replacement","type":"code/python","content":"# Full replacement for src/peis/execution/cli.py\n# Update _collect_recent_artifacts_summary() preferred recommendation selection:\n# - preserve latest_* fields unchanged\n# - add concrete vs meta recommendation prioritization\n# - exclude review_recent_artifacts self-reference first\n# Selection priority:\n# 1 latest concrete from succeeded non-review_recent_artifacts\n# 2 latest concrete from any non-review_recent_artifacts\n# 3 latest any from succeeded non-review_recent_artifacts\n# 4 latest any from non-review_recent_artifacts\n# 5 fallback latest recommendation\n# \n# NOTE: Apply this logic inside the existing _collect_recent_artifacts_summary() function,\n# replacing the current preferred_candidates_succeeded / preferred_candidates_any block.\n# \n# Helper to add near top-level:\n\ndef _is_meta_recommendation(task: str | None, task_type: str | None) -> bool:\n    if task_type == \"artifact_driven_progression\":\n        return True\n    if not task:\n        return False\n    text = task.lower()\n    meta_phrases = [\n        \"recent-execution artifact summaries\",\n        \"actual peis history\",\n        \"choose the next smallest\",\n        \"choose the next\",\n        \"select the next\",\n        \"use grounded recent\",\n        \"use recent execution artifact\",\n    ]\n    return any(phrase in text for phrase in meta_phrases)\n\n# In _collect_recent_artifacts_summary(), replace preferred candidate logic with:\n#\n# concrete_succeeded = []\n# concrete_any = []\n# preferred_candidates_succeeded = []\n# preferred_candidates_any = []\n#\n# inside recommendation handling:\n# is_meta = _is_meta_recommendation(normalized_task, normalized_task_type)\n# if normalized_action_type != \"review_recent_artifacts\":\n#     preferred_candidates_any.append((normalized_task, normalized_reason, normalized_task_type))\n#     if not is_meta:\n#         concrete_any.append((normalized_task, normalized_reason, normalized_task_type))\n#     if artifact_execution_status == \"SUCCEEDED\":\n#         preferred_candidates_succeeded.append((normalized_task, normalized_reason, normalized_task_type))\n#         if not is_meta:\n#             concrete_succeeded.append((normalized_task, normalized_reason, normalized_task_type))\n#\n# then selection:\n# preferred_source = (\n#     concrete_succeeded\n#     or concrete_any\n#     or preferred_candidates_succeeded\n#     or preferred_candidates_any\n# )\n"}
-
-## Assistant
-
 I put the replacement logic into the canvas so you can apply it directly.
 
 ## User
@@ -6741,10 +6738,6 @@ not like it was YOU who gave me the LAST fucking cli.py. here let me give you wh
 ## User
 
 I hope you haven't forgotten what is in this by the time you read it. I don't want to have to upload this again
-
-## Assistant
-
-I’m generating the corrected full replacement file as a downloadable artifact now.
 
 ## User
 
