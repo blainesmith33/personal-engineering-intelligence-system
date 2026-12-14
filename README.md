@@ -315,7 +315,7 @@ PEIS is therefore best described as an **advanced architecture with a substantia
 
 ## Current Priorities
 
-The next stage is to make the existing components work together and verify their behavior against the repository's actual contracts. The immediate implementation priorities are:
+The immediate project priority is to finish historical artifact recovery and reconcile original requirements, decisions, optional ideas, and implementation evidence before selecting a rebuild or integration baseline. The following engineering priorities are candidates carried forward from the existing source assessment, not authorization to begin implementation:
 
 - Correct the capability-registry call in `src/peis/planning/contracts.py` so planning validation can resolve the registered action inventory.
 - Add direct tests for planning snapshots, retrieval, draft generation, validation, adjudication, and artifact persistence.
@@ -433,9 +433,9 @@ The principal PEIS design and implementation records include:
 
 ---
 
-## Current architecture assessment and historical recovery status — 2026-12-11
+## Current architecture assessment and historical recovery status — 2026-12-14
 
-This section records the latest repository-level assessment and keeps the state of the published GitHub branch distinct from recovery work performed in a separate local Codex workspace.
+This section updates the historical recovery checkpoint and project interpretation against published GitHub main. The implementation findings below are carried forward from the earlier source assessment; this documentation update does not constitute a fresh runtime audit.
 
 ### What PEIS is
 
@@ -491,7 +491,11 @@ Historical recovery is a separate preservation effort intended to recover origin
 
 Recovered historical material is evidence about the design and development process. It does not automatically become current policy, a binding architecture decision, or an implementation requirement.
 
-**Published-branch boundary:** This assessment was made against GitHub `main` at commit `2a08f763a7e962983ed9700f7da94fc9fcdf67ce`. At that revision the repository tree contains 190 tracked files, including 26 files under `extracted_chats/`, 20 under `docs/`, and 45 under `recovered_artifacts/`. Additional recovery work has been conducted in a separate local Codex working tree, but that work is not present in the visible GitHub `main` branch reviewed here. Do not treat locally reported recovery commits or files as published, synchronized, or independently verified until they are available in the repository and audited.
+**Published recovery checkpoint:** GitHub `main` at `df6ec794ac5437d154ae744f61e66adb6c6f5ff6` contains 523 tracked files, including 32 conversation archive files (16 Markdown/JSON pairs), 372 files under `recovered_artifacts/`, and 21 test modules. Batch 1 recovery and its documentation were published at `31812158c934bdc3dbbba4940dfccb510ab31ec1`; the later archive synchronization added or updated conversation exports. The [Batch 1 report](recovered_artifacts/batch_01/REPORT.md) and [recovery register](recovered_artifacts/recovery_register.jsonl) record 301 preserved files, 1,137 register entries, 598 archive nodes, 382 text payload ranges, nine byte-verified parent payloads, four discrepancy comparisons, and nine screenshot leads whose original image bytes remain outstanding. These are reported historical recovery results, not newly rerun verification.
+
+All 16 Markdown conversations have been examined for descriptive understanding, but not all have undergone exhaustive artifact reconciliation or raw JSON analysis. The first three conversations received systematic Batch 1 recovery. Remaining recovery must preserve every available historical version, prompts, unimplemented decisions, optional ideas, rejected approaches and unresolved evidence. Original documents and newly reconstructed specifications must remain distinguishable. Missing Locks 1–7 and the final status of Lock 19 remain historical source questions identified in the governance register.
+
+**Relationship to CICS:** The Chat Intelligence and Continuity System is a separate project addressing persistent conversation knowledge, evidence retrieval and interpretation of historical decisions and implementation claims. These capabilities are relevant to PEIS's continuity and grounding needs. The original PEIS design included broader knowledge and retrieval responsibilities; the later separation of ownership must be reconciled explicitly rather than treated as an unchanged original boundary. CICS is a potential continuity provider, not a demonstrated integrated PEIS dependency. The final interface and ownership allocation remain to be established.
 
 The historical archive and recovered artifacts preserve provenance; they do not replace source-code inspection, tests, or explicit governance decisions. The recovery inventory should remain open until all identified conversations and artifacts have been reconciled.
 
@@ -499,5 +503,5 @@ The historical archive and recovered artifacts preserve provenance; they do not 
 
 PEIS has a substantial and coherent governance architecture, implemented core record and control-plane foundations, a capability-bound execution path, a separate model-assisted planning subsystem, and a separate model gateway prototype. Its defining purpose is to make AI-assisted engineering work traceable, governable, and continuous while preserving human authority.
 
-It is **not yet an integrated personal engineering environment**. The next meaningful milestone is not simply adding more agents or capabilities; it is completing and testing the explicit contracts that connect continuity and retrieval, model-assisted planning, canonical PlanRecords, authorization, bounded execution, and persisted outcomes.
+It is **not yet an integrated personal engineering environment**. After historical recovery and architecture reconciliation, the next meaningful engineering milestone is not simply adding more agents or capabilities; it is completing and testing the explicit contracts that connect continuity and retrieval, model-assisted planning, canonical PlanRecords, authorization, bounded execution, and persisted outcomes.
 
