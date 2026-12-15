@@ -1,13 +1,13 @@
 # PROJECT_STATUS — PEIS
 
-**Assessment date:** 2026-12-11
-**Assessment scope:** Published GitHub `main`, source tree, architecture documentation, README, and historical archive inventory.
-**Assessed GitHub baseline:** `2a08f763a7e962983ed9700f7da94fc9fcdf67ce`
+**Assessment date:** 2026-12-14
+**Assessment scope:** Published GitHub inventory, historical conversation descriptions, recovery checkpoint, and updated README; implementation findings carried forward from the December 11 source assessment.
+**Assessed GitHub baseline:** `0dd10c32a172cf01a4a9a43c96ac62be4f997bbf`
 **Status:** Advanced architecture with substantial but partially integrated implementation. Not a completed or production-ready environment.
 
 ## Executive assessment
 
-PEIS (Personal Engineering Intelligence System) is a governed personal engineering operating environment. Its purpose is to connect human objectives and accumulated engineering knowledge to traceable decisions, validated plans, bounded execution, recorded outcomes, and reusable engineering experience.
+PEIS (Personal Engineering Intelligence System) is intended to extend human engineering capability across complex projects: connecting human objectives and accumulated knowledge to grounded reasoning, traceable decisions, validated plans, bounded execution, recorded outcomes, and reusable engineering experience. The original vision includes visible collaboration between the human, a locally grounded AI and ChatGPT, with a maximum of two messages per AI per cycle and human interruption, correction and hand-back. The governed operational core supports this broader environment; it is not the entirety of the intended experience.
 
 PEIS is not simply a chatbot, coding agent, project tracker, or model router. AI systems may interpret, retrieve, reason, propose, and provide bounded corrections. Deterministic PEIS software enforces contracts and admissibility. The human retains authority over objectives, priorities, policy, approval, and consequential action.
 
@@ -19,15 +19,17 @@ At the assessed GitHub `main` revision:
 
 | Inventory | Count |
 |---|---:|
-| Tracked files | 190 |
-| `extracted_chats/` files | 26 |
+| Tracked files | 523 |
+| `extracted_chats/` files | 32 (16 Markdown/JSON pairs) |
 | `docs/` files | 20 |
-| `recovered_artifacts/` files | 45 |
+| `recovered_artifacts/` files | 372 |
 | Python test modules under `src/peis/tests/` | 21 |
 
-These counts describe the published branch assessed above. They do not include additional files or commits reported in the separate local Codex recovery workspace.
+These counts were measured at `df6ec794ac5437d154ae744f61e66adb6c6f5ff6`; the subsequent README-only commit did not change file counts. Local workstation state has not been independently inspected in this update.
 
 ## Implemented foundations
+
+The following source findings are carried forward from the December 11 assessment; no new execution or full source audit was performed for this documentation update.
 
 ### Core governance and records
 
@@ -98,6 +100,8 @@ The complete cycle is an architectural target, not a claim that every stage is c
 
 PEIS is one component of the broader blAIne ecosystem. Its intended role is engineering intelligence and governed action. Knowledge preservation and continuity are related responsibilities of surrounding infrastructure such as KGI; raw conversation storage, corpus ingestion, vector databases, and the chat interface are not automatically PEIS-owned subsystems.
 
+CICS (Chat Intelligence and Continuity System) is a separate project whose evidence retrieval, historical interpretation and continuity capabilities are relevant to PEIS. The original PEIS design included broader knowledge and retrieval responsibilities. The later division of ownership and any CICS interface must be explicitly reconciled; no working PEIS–CICS integration is established by this assessment.
+
 ## Historical evidence and artifact recovery
 
 The repository retains `extracted_chats/` and `recovered_artifacts/` as historical provenance. The recovery objective is preservation, not modernization or silent recreation.
@@ -113,7 +117,20 @@ Recovery must preserve individual versions and distinguish:
 
 A recovered document or historical model suggestion does not automatically become current policy or a binding implementation requirement. Provenance and authority status must remain explicit.
 
-**Synchronization boundary:** The assessment above describes GitHub `main` at `2a08f763a7e962983ed9700f7da94fc9fcdf67ce`. Additional recovery work has been performed in a separate local Codex workspace, but it is not present in the visible GitHub `main` branch reviewed here. Those local commits and files must not be counted as published or independently verified until synchronized and audited. Historical recovery should remain open until all identified conversations and artifacts have been reconciled.
+**Published recovery checkpoint:** Batch 1 and documentation updates were synchronized at `31812158c934bdc3dbbba4940dfccb510ab31ec1`. The subsequent archive update at `df6ec794ac5437d154ae744f61e66adb6c6f5ff6` expanded the archive to 16 conversation pairs. The [Batch 1 report](recovered_artifacts/batch_01/REPORT.md) and [recovery register](recovered_artifacts/recovery_register.jsonl) record the following historical results:
+
+| Recovery measure | Reported result |
+|---|---:|
+| Conversations systematically recovered in Batch 1 | 3 |
+| Preserved files | 301 |
+| Register entries | 1,137 |
+| Archive nodes | 598 |
+| Text payload ranges | 382 |
+| Parent payloads byte-verified | 9 of 9 |
+| Discrepancy comparisons | 4 |
+| Screenshot leads | 9; original image bytes outstanding |
+
+All 16 Markdown conversations have been examined for descriptive understanding, but some longer conversations were examined through excerpts. This is not exhaustive forensic reconciliation. The subsequent missing-artifact comparison for Chat 1 remains incomplete; five candidate specifications were found to have existing governance-lock counterparts. No new artifact was committed in that comparison. Remaining work includes raw JSON reconciliation, recovery of original Locks 1–7, clarification of Lock 19 finalization, identification of unimplemented decisions and optional ideas, and requirements-to-code traceability. Newly authored specifications must be labeled separately from recovered originals. Historical verification figures above have not been independently rerun.
 
 ## Verification evidence and limits
 
@@ -125,8 +142,10 @@ A recovered document or historical model suggestion does not automatically becom
 
 ## Priorities
 
-1. Preserve and synchronize the outstanding historical recovery work without overwriting individual versions or losing provenance.
-2. Complete the historical artifact inventory, including discussed-but-unimplemented decisions and optional ideas that need investigation.
+**Active priority: historical recovery and architecture reconciliation.** The engineering items below are carried-forward candidates, not authorization to start a rebuild before reconciliation.
+
+1. Continue historical recovery one conversation at a time, comparing Markdown and raw JSON against GitHub, preserving every original version and distinguishing newly authored specifications from historical originals.
+2. Complete the artifact and decision inventory, reconcile original requirements against implementation, resolve project ownership boundaries and establish the engineering baseline before selecting implementation work.
 3. Correct the planning capability-registration call and add direct planning tests.
 4. Define and test the validated planning-result-to-`PlanRecord` contract.
 5. Connect planning to execution only through explicit authority, evidence, determinism, stop-state, and authorization checks.
